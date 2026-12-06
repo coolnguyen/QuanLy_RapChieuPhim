@@ -4,11 +4,13 @@
 *.[lL][dD][fF]
 *.[bB][aA][kK]
 
-# File tam cua Office va he dieu hanh
+# File tam cua Office, Python test cache va he dieu hanh
 ~$*
 *.tmp
 .DS_Store
 Thumbs.db
+__pycache__/
+*.py[cod]
 
 # Cau hinh ca nhan va bi mat
 .env

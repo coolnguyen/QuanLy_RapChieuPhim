@@ -1,0 +1,2121 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thủy Lợi Cinema DB Studio — Nhóm 11 (67KTPM2)</title>
+  <style>
+    :root, [data-theme="dark"] {
+      --bg: #0b0f19;
+      --bg-elev: #131a2a;
+      --bg-card: #182136;
+      --bg-hover: #202c47;
+      --border: #2a3959;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #f59e0b;
+      --primary-hover: #d97706;
+      --primary-soft: rgba(245, 158, 11, 0.14);
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.15);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.16);
+      --purple: #a855f7;
+      --purple-soft: rgba(168, 85, 247, 0.16);
+      --code-bg: #090d16;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+    [data-theme="light"] {
+      --bg: #f4f6fb;
+      --bg-elev: #ffffff;
+      --bg-card: #ffffff;
+      --bg-hover: #eef2f9;
+      --border: #d8e1ee;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #d97706;
+      --primary-hover: #b45309;
+      --primary-soft: rgba(217, 119, 6, 0.12);
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.11);
+      --success: #059669;
+      --success-soft: rgba(5, 150, 105, 0.12);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.12);
+      --purple: #7e22ce;
+      --purple-soft: rgba(126, 34, 206, 0.11);
+      --code-bg: #0f172a;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.07);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+    button, select, input {
+      font-family: inherit;
+      font-size: inherit;
+    }
+    .app-shell {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    .topbar {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #f59e0b, #ef4444);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-size: 17px;
+      font-weight: 800;
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 2px 0 0 0;
+    }
+    .topbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .select-ctrl, .input-ctrl {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 11px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .select-ctrl:focus, .input-ctrl:focus {
+      border-color: var(--primary);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--bg-hover);
+      border-color: var(--primary);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #0b0f19;
+      font-weight: 700;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+      color: #fff;
+    }
+    .btn-danger {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 18px 0;
+    }
+    .tab-btn {
+      flex: 1 1 200px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--muted);
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover {
+      color: var(--text);
+      background: var(--bg-hover);
+    }
+    .tab-btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .badge-amber { background: var(--primary-soft); color: var(--primary); }
+    .badge-blue { background: var(--accent-soft); color: var(--accent); }
+    .badge-green { background: var(--success-soft); color: var(--success); }
+    .badge-red { background: var(--danger-soft); color: var(--danger); }
+    .badge-purple { background: var(--purple-soft); color: var(--purple); }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 16px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .kpi-value {
+      font-size: 22px;
+      font-weight: 800;
+      margin: 6px 0 4px 0;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-note {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .pos-layout {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 16px;
+    }
+    .explorer-layout {
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 980px) {
+      .grid-2, .pos-layout, .explorer-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .panel-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      padding: 9px 11px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    th {
+      background: var(--bg-elev);
+      color: var(--muted);
+      font-weight: 700;
+      user-select: none;
+    }
+    th.sortable { cursor: pointer; }
+    th.sortable:hover { color: var(--primary); }
+    tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: var(--bg-hover); }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+    /* Cinema Seat Map */
+    .screen-arc {
+      margin: 10px auto 22px auto;
+      max-width: 440px;
+      height: 28px;
+      border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+      background: linear-gradient(180deg, rgba(245,158,11,0.45), rgba(245,158,11,0.03));
+      border-top: 3px solid var(--primary);
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--primary);
+      line-height: 28px;
+    }
+    .seat-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .seat-btn {
+      min-width: 78px;
+      padding: 10px 8px;
+      border-radius: 9px;
+      border: 2px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      transition: transform 0.12s, border-color 0.12s;
+    }
+    .seat-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+    .seat-btn.vip { border-color: #a855f7; }
+    .seat-btn.sweetbox { border-color: #ec4899; }
+    .seat-btn.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #0b0f19;
+      font-weight: 800;
+    }
+    .seat-btn.booked {
+      background: rgba(148, 163, 184, 0.14);
+      border-color: transparent;
+      color: var(--muted);
+      cursor: not-allowed;
+      opacity: 0.65;
+    }
+    .seat-btn.maint {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+      cursor: not-allowed;
+    }
+    .seat-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+    .legend-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 4px;
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 5px;
+    }
+    .fnb-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .fnb-item {
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .step-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .step-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .list-scroll {
+      max-height: 580px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding-right: 4px;
+    }
+    .list-item {
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+    .list-item:hover { border-color: var(--primary); }
+    .list-item.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+    .code-box {
+      background: var(--code-bg);
+      color: #e2e8f0;
+      padding: 12px 14px;
+      border-radius: 9px;
+      font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+      font-size: 12.5px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      border: 1px solid var(--border);
+      margin: 8px 0 12px 0;
+    }
+    .dsqh-box {
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      padding: 9px 12px;
+      border-radius: 6px;
+      font-family: 'Cambria Math', 'Segoe UI Symbol', monospace;
+      font-size: 13px;
+      margin-bottom: 10px;
+      overflow-x: auto;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .pill {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #0b0f19;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--muted);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      margin: 10px 0;
+    }
+    .field-error {
+      color: var(--danger);
+      font-size: 12px;
+      margin-top: 4px;
+      font-weight: 600;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      font-size: 13.5px;
+    }
+    .summary-total {
+      border-top: 1px solid var(--border);
+      margin-top: 8px;
+      padding-top: 10px;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .hidden { display: none !important; }
+
+    /* Toast & Modal */
+    .toast-container {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 340px;
+    }
+    .toast {
+      background: var(--bg-elev);
+      color: var(--text);
+      border-left: 4px solid var(--primary);
+      border-top: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 11px 14px;
+      border-radius: 9px;
+      box-shadow: var(--shadow);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 950;
+    }
+    .modal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      max-width: 480px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">TL</div>
+        <div>
+          <h1 class="brand-title">Thủy Lợi Cinema DB Studio</h1>
+          <p class="brand-sub">Nhóm 11 · 67KTPM2 · CSDL Tích Hợp 28 Bảng Chuẩn 3NF &amp; 20 Truy Vấn ĐSQH/SQL</p>
+        </div>
+      </div>
+      <div class="topbar-controls">
+        <label for="branchSelect" class="kpi-note">Chi nhánh:</label>
+        <select id="branchSelect" class="select-ctrl" aria-label="Lọc theo chi nhánh">
+          <option value="ALL">Toàn hệ thống (3 Chi nhánh)</option>
+        </select>
+        <button type="button" id="themeToggleBtn" class="btn" title="Đổi giao diện Sáng/Tối">Sáng / Tối</button>
+        <button type="button" id="openResetModalBtn" class="btn btn-danger" title="Khôi phục dữ liệu mẫu ban đầu">Khôi phục gốc</button>
+      </div>
+    </header>
+
+    <nav class="nav-tabs" role="tablist" aria-label="Chức năng chính">
+      <button type="button" class="tab-btn active" data-tab="dashboard" id="tabBtnDashboard">1. Tổng Quan Điều Hành</button>
+      <button type="button" class="tab-btn" data-tab="pos" id="tabBtnPos">2. Quầy Đặt Vé &amp; Sơ Đồ Ghế</button>
+      <button type="button" class="tab-btn" data-tab="queries" id="tabBtnQueries">3. 20 Câu Truy Vấn &amp; ĐSQH</button>
+      <button type="button" class="tab-btn" data-tab="schema" id="tabBtnSchema">4. Lược Đồ 28 Bảng 3NF</button>
+    </nav>
+
+    <!-- TAB 1: EXECUTIVE DASHBOARD -->
+    <section id="viewDashboard" aria-labelledby="tabBtnDashboard">
+      <div id="dashboardKpis" class="kpi-grid"></div>
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Doanh Thu Phòng Vé &amp; F&amp;B Theo Bộ Phim (Ngưỡng 100 Triệu VNĐ)</h2>
+            <span class="badge badge-amber">Bảng DOANH_THU + VE</span>
+          </div>
+          <div id="movieRevenueChart"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Cảnh Báo Kỹ Thuật &amp; Bảo Trì Phòng Chiếu</h2>
+            <span class="badge badge-red" id="incidentCountBadge">0 sự cố</span>
+          </div>
+          <div id="techAlertList"></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Báo Cáo Hiệu Quả Vận Hành Theo Chi Nhánh (USP_BaoCaoTaiChinhChiNhanh)</h2>
+          <span class="badge badge-green">Chuẩn 3NF Real-time</span>
+        </div>
+        <div class="table-wrap" id="branchReportTable"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: LIVE POS TICKET & SEAT SIMULATOR -->
+    <section id="viewPos" class="hidden" aria-labelledby="tabBtnPos">
+      <div class="pos-layout">
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Chọn Suất Chiếu &amp; Sơ Đồ Ghế Phòng Chiếu</h2>
+            <span class="badge badge-blue" id="posRoomBadge">Phòng chiếu</span>
+          </div>
+          <div style="margin-bottom: 12px;">
+            <label for="posShowtimeSelect" class="kpi-note" style="display:block;margin-bottom:5px;">Suất chiếu đang mở bán (bao gồm suất chiếu khuya qua 00:00):</label>
+            <select id="posShowtimeSelect" class="select-ctrl" style="width:100%;"></select>
+          </div>
+          <div class="screen-arc">MÀN HÌNH CHIẾU (SCREEN)</div>
+          <div id="posSeatGrid" class="seat-grid"></div>
+          <div class="seat-legend">
+            <span><i class="legend-dot" style="border:2px solid var(--border);background:var(--bg-elev);"></i>Ghế Thường (+0đ)</span>
+            <span><i class="legend-dot" style="border:2px solid #a855f7;background:var(--bg-elev);"></i>Ghế VIP (+30.000đ)</span>
+            <span><i class="legend-dot" style="border:2px solid #ec4899;background:var(--bg-elev);"></i>Sweetbox (+60.000đ)</span>
+            <span><i class="legend-dot" style="background:var(--primary);"></i>Đang chọn</span>
+            <span><i class="legend-dot" style="background:rgba(148,163,184,0.35);"></i>Đã bán (Khóa UNIQUE)</span>
+            <span><i class="legend-dot" style="background:var(--danger);"></i>Đang bảo trì</span>
+          </div>
+
+          <div style="margin-top: 18px;">
+            <div class="panel-header">
+              <h3 class="panel-title">Bắp Nước &amp; Combo Bán Kèm (Kiểm soát tồn kho SAN_PHAM_KHO)</h3>
+            </div>
+            <div id="posFnbGrid" class="fnb-list"></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Thông Tin Hóa Đơn &amp; Thanh Toán ACID</h2>
+            <span class="badge badge-purple">USP_DatVeXemPhim</span>
+          </div>
+
+          <div style="margin-bottom:10px;">
+            <label class="kpi-note" style="display:block;margin-bottom:5px;">Nhóm khách hàng:</label>
+            <div class="pill-row" id="customerModePills">
+              <button type="button" class="pill active" data-cmode="member">Hội viên hiện có</button>
+              <button type="button" class="pill" data-cmode="guest">Khách vãng lai (NULL)</button>
+              <button type="button" class="pill" data-cmode="new">+ Đăng ký nhanh</button>
+            </div>
+          </div>
+
+          <div id="existingMemberBox" style="margin-bottom:12px;">
+            <label for="posCustomerSelect" class="kpi-note" style="display:block;margin-bottom:4px;">Chọn hội viên (tự động tính chiết khấu hạng thẻ):</label>
+            <select id="posCustomerSelect" class="select-ctrl" style="width:100%;"></select>
+          </div>
+
+          <div id="newMemberBox" class="hidden" style="margin-bottom:12px;">
+            <div style="margin-bottom:8px;">
+              <label for="newCustName" class="kpi-note">Họ và tên khách hàng (*):</label>
+              <input id="newCustName" type="text" class="input-ctrl" style="width:100%;margin-top:3px;" placeholder="VD: Nguyễn Minh Khôi" maxlength="80">
+            </div>
+            <div>
+              <label for="newCustPhone" class="kpi-note">Số điện thoại 10 số (*):</label>
+              <input id="newCustPhone" type="tel" class="input-ctrl" style="width:100%;margin-top:3px;" placeholder="VD: 0912345678" maxlength="10">
+            </div>
+            <div id="newCustError" class="field-error hidden"></div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+            <div>
+              <label for="posPromoSelect" class="kpi-note" style="display:block;margin-bottom:4px;">Mã khuyến mãi:</label>
+              <select id="posPromoSelect" class="select-ctrl" style="width:100%;"></select>
+            </div>
+            <div>
+              <label for="posPaymentSelect" class="kpi-note" style="display:block;margin-bottom:4px;">Phương thức TT:</label>
+              <select id="posPaymentSelect" class="select-ctrl" style="width:100%;">
+                <option value="Ví MoMo">Ví MoMo</option>
+                <option value="VNPay QR">VNPay QR</option>
+                <option value="Thẻ ngân hàng">Thẻ ngân hàng</option>
+                <option value="Tiền mặt">Tiền mặt</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="background:var(--bg-elev);border:1px solid var(--border);border-radius:10px;padding:13px;margin-bottom:12px;">
+            <div class="summary-row"><span>Ghế đang chọn:</span><strong id="sumSeatsLabel">Chưa chọn ghế</strong></div>
+            <div class="summary-row"><span>Tiền vé gốc + Phụ thu ghế:</span><span id="sumTicketRaw">0 đ</span></div>
+            <div class="summary-row"><span>Tiền Bắp nước (F&amp;B):</span><span id="sumFnbRaw">0 đ</span></div>
+            <div class="summary-row"><span>Chiết khấu hạng thẻ:</span><span id="sumMemberDisc" style="color:var(--success);">-0 đ</span></div>
+            <div class="summary-row"><span>Ưu đãi khuyến mãi:</span><span id="sumPromoDisc" style="color:var(--success);">-0 đ</span></div>
+            <div class="summary-row summary-total"><span>Tổng thanh toán:</span><span id="sumGrandTotal">0 đ</span></div>
+            <div class="kpi-note" id="sumLoyaltyNote" style="text-align:right;margin-top:4px;">Điểm tích lũy dự kiến: +0 điểm</div>
+          </div>
+
+          <div id="posFormError" class="field-error hidden" style="margin-bottom:10px;"></div>
+          <div style="display:flex;gap:8px;">
+            <button type="button" id="clearPosBtn" class="btn" style="flex:1;">Bỏ chọn</button>
+            <button type="button" id="submitBookingBtn" class="btn btn-primary" style="flex:2;">Xác Nhận Xuất Vé &amp; Hóa Đơn</button>
+          </div>
+
+          <div style="margin-top:16px;">
+            <h3 class="panel-title" style="margin-bottom:8px;">Hóa Đơn Phát Hành Gần Nhất (VW_HOA_DON_TONG_TIEN)</h3>
+            <div class="table-wrap" id="recentInvoicesTable"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 20 SQL & RELATIONAL ALGEBRA LAB -->
+    <section id="viewQueries" class="hidden" aria-labelledby="tabBtnQueries">
+      <div class="explorer-layout">
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">Danh Mục 20 Câu Truy Vấn</h2>
+            <span class="badge badge-green" id="queryCountBadge">20/20 Đạt</span>
+          </div>
+          <input id="querySearchInput" type="search" class="input-ctrl" style="width:100%;margin-bottom:10px;" placeholder="Tìm đề bài, tên bảng, lệnh SQL...">
+          <div class="pill-row" id="querySubPills">
+            <button type="button" class="pill active" data-qsub="ALL">Tất cả PH</button>
+            <button type="button" class="pill" data-qsub="1">PH 1</button>
+            <button type="button" class="pill" data-qsub="2">PH 2</button>
+            <button type="button" class="pill" data-qsub="3">PH 3</button>
+            <button type="button" class="pill" data-qsub="4">PH 4</button>
+          </div>
+          <div class="pill-row" id="queryTechPills">
+            <button type="button" class="pill active" data-qtech="ALL">Mọi kỹ thuật</button>
+            <button type="button" class="pill" data-qtech="SINGLE">1 Bảng</button>
+            <button type="button" class="pill" data-qtech="JOIN">JOIN</button>
+            <button type="button" class="pill" data-qtech="GROUP">GROUP BY</button>
+            <button type="button" class="pill" data-qtech="SUBQUERY">Lồng / ALL</button>
+          </div>
+          <div id="queryListContainer" class="list-scroll"></div>
+        </div>
+
+        <div class="panel" id="queryDetailPanel">
+          <div class="panel-header">
+            <div>
+              <span class="badge badge-amber" id="qDetailCode">Câu 1</span>
+              <span class="badge badge-blue" id="qDetailTech">JOIN</span>
+              <h2 class="panel-title" id="qDetailGoal" style="margin-top:6px;">Mục tiêu nghiệp vụ</h2>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button type="button" id="copySqlBtn" class="btn">Sao chép SQL</button>
+              <button type="button" id="exportQueryCsvBtn" class="btn btn-primary">Xuất CSV</button>
+            </div>
+          </div>
+          <div class="kpi-note" style="margin-bottom:4px;font-weight:700;">Biểu thức Đại số quan hệ (ĐSQH):</div>
+          <div class="dsqh-box" id="qDetailDsqh"></div>
+          <div class="kpi-note" style="font-weight:700;">Câu lệnh T-SQL (SQL Server):</div>
+          <pre class="code-box" id="qDetailSql"></pre>
+          <div class="panel-header" style="margin-top:8px;">
+            <h3 class="panel-title">Kết Quả Thực Thi Thực Tế (Click tiêu đề cột để sắp xếp)</h3>
+            <span class="badge badge-green" id="qResultRowCount">0 dòng</span>
+          </div>
+          <div class="table-wrap" id="qDetailResultTable"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: 28-TABLE 3NF SCHEMA & DATA EXPLORER -->
+    <section id="viewSchema" class="hidden" aria-labelledby="tabBtnSchema">
+      <div class="explorer-layout">
+        <div class="panel">
+          <div class="panel-header">
+            <h2 class="panel-title">28 Bảng 3NF &amp; 3 Views</h2>
+            <span class="badge badge-blue" id="schemaCountBadge">31 đối tượng</span>
+          </div>
+          <input id="schemaSearchInput" type="search" class="input-ctrl" style="width:100%;margin-bottom:10px;" placeholder="Tìm tên bảng hoặc mô tả...">
+          <div class="pill-row" id="schemaTierPills">
+            <button type="button" class="pill active" data-tier="ALL">Tất cả</button>
+            <button type="button" class="pill" data-tier="1">Tầng 1</button>
+            <button type="button" class="pill" data-tier="2">Tầng 2</button>
+            <button type="button" class="pill" data-tier="3">Tầng 3</button>
+            <button type="button" class="pill" data-tier="4">Views</button>
+          </div>
+          <div id="schemaListContainer" class="list-scroll"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <h2 class="panel-title" id="sDetailName" style="font-size:18px;">PHIM</h2>
+                <span class="badge badge-amber" id="sDetailTier">Tầng 1</span>
+                <span class="badge badge-purple" id="sDetailRowCount">0 dòng</span>
+              </div>
+              <p class="kpi-note" id="sDetailDesc" style="margin:4px 0 0 0;"></p>
+            </div>
+            <input id="tableRowSearchInput" type="search" class="input-ctrl" placeholder="Lọc nhanh dữ liệu trong bảng...">
+          </div>
+
+          <div id="sDetailFkLinks" style="margin-bottom:12px;"></div>
+
+          <h3 class="panel-title" style="margin-bottom:8px;">Cấu Trúc Thuộc Tính &amp; Khóa (DDL Columns)</h3>
+          <div class="table-wrap" id="sDetailColsTable" style="margin-bottom:16px;"></div>
+
+          <h3 class="panel-title" style="margin-bottom:8px;">Dữ Liệu Bản Ghi Hiện Hành</h3>
+          <div class="table-wrap" id="sDetailRowsTable"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL XÁC NHẬN KHÔI PHỤC GỐC -->
+  <div id="resetModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="modal-card">
+      <h3 id="resetModalTitle" class="panel-title" style="font-size:17px;margin-bottom:8px;">Khôi phục dữ liệu mẫu gốc?</h3>
+      <p class="kpi-note" style="margin-bottom:16px;">Mọi vé, hóa đơn và khách hàng bạn vừa tạo thử trong phiên mô phỏng sẽ được đặt lại về đúng trạng thái 28 bảng chuẩn ban đầu của kịch bản Master SQL.</p>
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button type="button" id="cancelResetBtn" class="btn">Giữ nguyên</button>
+        <button type="button" id="confirmResetBtn" class="btn btn-danger">Đồng ý khôi phục</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL BIÊN LAI ĐẶT VÉ THÀNH CÔNG -->
+  <div id="receiptModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="receiptModalTitle">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 id="receiptModalTitle" class="panel-title" style="font-size:17px;color:var(--primary);">Xuất Vé &amp; Hóa Đơn Thành Công!</h3>
+        <span class="badge badge-green">ACID COMMITTED</span>
+      </div>
+      <div id="receiptModalBody" style="font-size:13.5px;margin-bottom:16px;"></div>
+      <div style="display:flex;justify-content:flex-end;">
+        <button type="button" id="closeReceiptBtn" class="btn btn-primary">Đóng biên lai</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script>
+    window.__CINEMA_STUDIO_DATA__ = {"project":"Hệ Thống CSDL Quản Lý Rạp Chiếu Phim — Nhóm 11 (67KTPM2 · ĐH Thủy Lợi)","database":"QL_RapChieuPhim_TongHop","tables":[{"name":"CHI_NHANH","tier":1,"subsystem":2,"description":"Danh mục chi nhánh rạp chiếu phim trên toàn hệ thống","columns":[{"name":"MaCN","type":"VARCHAR(10)","notnull":false,"pk":1},{"name":"TenCN","type":"NVARCHAR(100)","notnull":true,"pk":0},{"name":"DiaChi","type":"NVARCHAR(255)","notnull":true,"pk":0},{"name":"SDT","type":"VARCHAR(15)","notnull":true,"pk":0}],"fks":[],"rows":[{"MaCN":"CN01","TenCN":"Rạp Thủy Lợi Cinema - Hà Nội","DiaChi":"175 Tây Sơn, Đống Đa, Hà Nội","SDT":"02438522201"},{"MaCN":"CN02","TenCN":"Rạp Thủy Lợi Cinema - TP.HCM","DiaChi":"02 Trường Sa, Bình Thạnh, TP.HCM","SDT":"02838400532"},{"MaCN":"CN03","TenCN":"Rạp Thủy Lợi Cinema - Hải Phòng","DiaChi":"25 Lạch Tray, Ngô Quyền, Hải Phòng","SDT":"02253841122"}]},{"name":"LOAI_THANH_VIEN","tier":1,"subsystem":2,"description":"Hạng thẻ thành viên (Standard, Silver, Gold, VIP) & mức ưu đãi","columns":[{"name":"MaLoaiTV","type":"VARCHAR(10)","notnull":false,"pk":1},{"name":"TenLoaiTV","type":"NVARCHAR(50)","notnull":true,"pk":0},{"name":"ChietKhau","type":"DECIMAL(5,2)","notnull":true,"pk":0},{"name":"TyLeTichDiem","type":"DECIMAL(5,2)","notnull":true,"pk":0}],"fks":[],"rows":[{"MaLoaiTV":"LTV01","TenLoaiTV":"Standard","ChietKhau":0,"TyLeTichDiem":2},{"MaLoaiTV":"LTV02","TenLoaiTV":"Silver","ChietKhau":5,"TyLeTichDiem":4},{"MaLoaiTV":"LTV03","TenLoaiTV":"Gold","ChietKhau":10,"TyLeTichDiem":6},{"MaLoaiTV":"LTV04","TenLoaiTV":"VIP","ChietKhau":15,"TyLeTichDiem":10}]},{"name":"PHIM","tier":1,"subsystem":1,"description":"Bảng trung tâm lưu thông tin phim điện ảnh liên kết 4 phân hệ","columns":[{"name":"MaPhim","type":"VARCHAR(10)","notnull":false,"pk":1},{"name":"TenPhim","type":"NVARCHAR(150)","notnull":true,"pk":0},{"name":"TheLoai","type":"NVARCHAR(100)","notnull":true,"pk":0},{"name":"DaoDien","type":"NVARCHAR(100)","notnull":false,"pk":0},{"name":"DienVien","type":"NVARCHAR(200)","notnull":false,"pk":0},{"name":"ThoiLuong","type":"INT","notnull":true,"pk":0},{"name":"DoTuoi","type":"INT","notnull":true,"pk":0},{"name":"NgayKhoiChieu","type":"DATE","notnull":true,"pk":0},{"name":"NgonNgu","type":"NVARCHAR(50)","notnull":false,"pk":0},{"name":"TrangThaiPhim","type":"NVARCHAR(50)","notnull":true,"pk":0}],"fks":[],"rows":[{"MaPhim":"P01","TenPhim":"Mai","TheLoai":"Tâm lý, Tình cảm","DaoDien":"Trấn Thành","DienVien":"Phương Anh Đào, Tuấn Trần","ThoiLuong":131,"DoTuoi":18,"NgayKhoiChieu":"2026-02-10","NgonNgu":"Tiếng Việt","TrangThaiPhim":"Đang chiếu"},{"MaPhim":"P02","TenPhim":"Đào, Phở và Piano","TheLoai":"Lịch sử","DaoDien":"Phi Tiến Sơn","DienVien":"Doãn Quốc Đam, Cao Thùy Linh","ThoiLuong":100,"DoTuoi":13,"NgayKhoiChieu":"2026-02-10","NgonNgu":"Tiếng Việt","TrangThaiPhim":"Đang chiếu"},{"MaPhim":"P03","TenPhim":"Dune: Hành Tinh Cát 2","TheLoai":"Khoa học viễn tưởng","DaoDien":"Denis Villeneuve","DienVien":"Timothée Chalamet, Zendaya","ThoiLuong":166,"DoTuoi":16,"NgayKhoiChieu":"2026-03-01","NgonNgu":"Phụ đề Tiếng Việt","TrangThaiPhim":"Đang chiếu"},{"MaPhim":"P04","TenPhim":"Lật Mặt 7: Một Điều Ước","TheLoai":"Gia đình","DaoDien":"Lý Hải","DienVien":"Thanh Hiền, Trương Minh Cường","ThoiLuong":138,"DoTuoi":13,"NgayKhoiChieu":"2026-04-26","NgonNgu":"Tiếng Việt","TrangThaiPhim":"Đang chiếu"},{"MaPhim":"P05","TenPhim":"Địa Đạo: Mặt Trời Trong Bóng Tối","TheLoai":"Lịch sử, Hành động","DaoDien":"Bùi Thạc Chuyên","DienVien":"Thái Hòa, Quang Tuấn","ThoiLuong":128,"DoTuoi":16,"NgayKhoiChieu":"2026-12-20","NgonNgu":"Tiếng Việt","TrangThaiPhim":"Sắp chiếu"},{"MaPhim":"P06","TenPhim":"Thám Tử Kiên: Kỳ Án Không Đầu","TheLoai":"Trinh thám, Cổ trang","DaoDien":"Victor Vũ","DienVien":"Quốc Huy, Đinh Ngọc Diệp","ThoiLuong":135,"DoTuoi":16,"NgayKhoiChieu":"2026-12-25","NgonNgu":"Tiếng Việt","TrangThaiPhim":"Sắp chiếu"}]},{"name":"LOAI_GHE","tier":1,"subsystem":1,"description":"Phân loại ghế ngồi (Thường, VIP, Sweetbox) và phụ thu","columns":[{"name":"MaLoaiGhe","type":"VARCHAR(10)","notnull":false,"pk":1},{"name":"TenLoaiGhe","type":"NVARCHAR(50)","notnull":true,"pk":0},{"name":"PhuThu","type":"DECIMAL(12,2)","notnull":true,"pk":0}],"fks":[],"rows":[{"MaLoaiGhe":"LG01","TenLoaiGhe":"Ghế Thường","PhuThu":0},{"MaLoaiGhe":"LG02","TenLoaiGhe":"Ghế VIP","PhuThu":30000},{"MaLoaiGhe":"LG03","TenLoaiGhe":"Ghế Sweetbox","PhuThu":60000}]},{"name":"SAN_PHAM_KHO","tier":1,"subsystem":2,"description":"Danh mục bắp nước, combo F&B và số lượng tồn kho thực tế","columns":[{"name":"MaSP","type":"VARCHAR(10)","notnull":false,"pk":1},{"name":"TenSP","type":"NVARCHAR(100)","notnull":true,"pk":0},{"name":"DonViTinh","type":"NVARCHAR(30)","notnull":true,"pk":0},{"name":"DonGia","type":"DECIMAL(12,2)","notnull":true,"pk":0},{"name":"SoLuongTon","type":"INT","notnull":true,"pk":0}],"fks":[],"rows":[{"MaSP":"SP01","TenSP":"Bắp rang bơ lớn","DonViTinh":"Hộp","DonGia":60000,"SoLuongTon":180},{"MaSP":"SP02","TenSP":"Bắp phô mai Hokkaido","DonViTinh":"Hộp","DonGia":65000,"SoLuongTon":140},{"MaSP":"SP03","TenSP":"Pepsi tươi 500ml","DonViTinh":"Ly","DonGia":30000,"SoLuongTon":250},{"MaSP":"SP04","TenSP":"Trà đào cam sả","DonViTinh":"Ly","DonGia":45000,"SoLuongTon":120},{"MaSP":"SP05","TenSP":"Combo Solo (1 Bắp + 1 Nước)","DonViTinh":"Combo","DonGia":85000,"SoLuongTon":100},{"MaSP":"SP06","TenSP":"Combo Couple VIP + Ly Limited","DonViTinh":"Combo","DonGia":145000,"SoLuongTon":75}]},{"name":"LOAI_THIET_BI","tier":1,"subsystem":3,"description":"Nhóm thiết bị kỹ thuật phòng chiếu (Máy chiếu, Âm thanh, HVAC)","columns":[{"name":"MaLoaiTB","type":"VARCHAR(10)","notnull":false,"pk":1},{"name":"TenLoaiTB","type":"NVARCHAR(100)","notnull":true,"pk":0},{"name":"MoTa","type":"NVARCHAR(255)","notnull":false,"pk":0}],"fks":[],"rows":[{"MaLoaiTB":"LTB01","TenLoaiTB":"Máy chiếu kỹ thuật số","MoTa":"Máy chiếu Laser 4K / IMAX công suất cao"},{"MaLoaiTB":"LTB02","TenLoaiTB":"Hệ thống âm thanh","MoTa":"Hệ thống loa vòm Dolby Atmos 7.1 & Amplifier"},{"MaLoaiTB":"LTB03","TenLoaiTB":"Điều hòa & Chiếu sáng","MoTa":"Hệ thống HVAC trung tâm và đèn dẫn hướng"}]},{"name":"CHIEN_DICH","tier":1,"subsystem":4,"description":"Chiến dịch truyền thông & ngân sách marketing theo đợt","columns":[{"name":"MaCD","type":"VARCHAR(10)","notnull":false,"pk":1},{"name":"TenCD","type":"NVARCHAR(150)","notnull":true,"pk":0},{"name":"MucTieu","type":"NVARCHAR(200)","notnull":false,"pk":0},{"name":"NgayBatDau","type":"DATE","notnull":true,"pk":0},{"name":"NgayKetThuc","type":"DATE","notnull":true,"pk":0},{"name":"NganSach","type":"DECIMAL(15,2)","notnull":true,"pk":0},{"name":"KenhTrienKhai","type":"NVARCHAR(100)","notnull":false,"pk":0}],"fks":[],"rows":[{"MaCD":"CD01","TenCD":"Chào Hè Rực Rỡ 2026","MucTieu":"Tăng 30% doanh số vé học sinh sinh viên","NgayBatDau":"2026-05-01","NgayKetThuc":"2026-06-30","NganSach":150000000,"KenhTrienKhai":"Facebook, TikTok, OOH"},{"MaCD":"CD02","TenCD":"Đại Tiệc Bom Tấn Mùa Thu","MucTieu":"Đẩy mạnh tỷ lệ lấp đầy phòng IMAX","NgayBatDau":"2026-09-01","NgayKetThuc":"2026-10-31","NganSach":220000000,"KenhTrienKhai":"TikTok, YouTube, Báo chí"},{"MaCD":"CD03","TenCD":"Tuần Lễ Phim Việt Nam","MucTieu":"Tôn vinh tác phẩm điện ảnh Việt","NgayBatDau":"2026-02-05","NgayKetThuc":"2026-03-05","NganSach":75000000,"KenhTrienKhai":"Facebook, Fanpage Rạp"},{"MaCD":"CD04","TenCD":"Lễ Hội Điện Ảnh Cuối Năm","MucTieu":"Kích cầu thẻ thành viên VIP dịp lễ","NgayBatDau":"2026-11-15","NgayKetThuc":"2026-12-31","NganSach":120000000,"KenhTrienKhai":"Facebook, TikTok, Zalo OA"}]},{"name":"DOI_TAC","tier":1,"subsystem":4,"description":"Nhà phát hành phim, nhà cung cấp thiết bị & đối tác tài trợ","columns":[{"name":"MaDT","type":"VARCHAR(10)","notnull":false,"pk":1},{"name":"TenDT","type":"NVARCHAR(150)","notnull":true,"pk":0},{"name":"LoaiDT","type":"NVARCHAR(50)","notnull":true,"pk":0},{"name":"SoDienThoai","type":"VARCHAR(15)","notnull":false,"pk":0},{"name":"Email","type":"VARCHAR(100)","notnull":false,"pk":0},{"name":"DiaChi","type":"NVARCHAR(200)","notnull":false,"pk":0},{"name":"TrangThaiHopTac","type":"NVARCHAR(50)","notnull":false,"pk":0}],"fks":[],"rows":[{"MaDT":"DT01","TenDT":"Công ty Cổ phần CJ HK Entertainment","LoaiDT":"Nhà phát hành phim","SoDienThoai":"02838221199","Email":"distribution@cjhk.vn","DiaChi":"Quận 1, TP. Hồ Chí Minh","TrangThaiHopTac":"Đang hợp tác"},{"MaDT":"DT02","TenDT":"Công ty TNHH Galaxy Studio","LoaiDT":"Nhà phát hành phim","SoDienThoai":"02839331234","Email":"contact@galaxy.vn","DiaChi":"Quận 3, TP. Hồ Chí Minh","TrangThaiHopTac":"Đang hợp tác"},{"MaDT":"DT03","TenDT":"Tập đoàn JBL Harman Việt Nam","LoaiDT":"Nhà cung cấp thiết bị","SoDienThoai":"02437668899","Email":"enterprise@harman.vn","DiaChi":"Cầu Giấy, Hà Nội","TrangThaiHopTac":"Đang hợp tác"},{"MaDT":"DT04","TenDT":"Công ty Cổ phần Beatvn Media","LoaiDT":"Đối tác truyền thông","SoDienThoai":"02435556677","Email":"booking@beatvn.com","DiaChi":"Đống Đa, Hà Nội","TrangThaiHopTac":"Đang hợp tác"},{"MaDT":"DT05","TenDT":"Công ty Suntory PepsiCo Việt Nam","LoaiDT":"Nhà tài trợ & F&B","SoDienThoai":"02838219437","Email":"partner@pepsico.vn","DiaChi":"Quận 1, TP. Hồ Chí Minh","TrangThaiHopTac":"Đang hợp tác"}]},{"name":"BO_PHAN","tier":2,"subsystem":2,"description":"Phòng ban chuyên môn trực thuộc từng chi nhánh","columns":[{"name":"MaBP","type":"VARCHAR(10)","notnull":false,"pk":1},{"name":"TenBP","type":"NVARCHAR(100)","notnull":true,"pk":0},{"name":"MoTa","type":"NVARCHAR(255)","notnull":false,"pk":0},{"name":"MaCN","type":"VARCHAR(10)","notnull":true,"pk":0}],"fks":[{"from":"MaCN","table":"CHI_NHANH","to":"MaCN"}],"rows":[{"MaBP":"BP01","TenBP":"Ban Quản lý & Kế toán HN","MoTa":"Điều hành và quản trị tài chính cơ sở Hà Nội","MaCN":"CN01"},{"MaBP":"BP02","TenBP":"Vận hành Quầy vé & F&B HN","MoTa":"Bán vé, phục vụ bắp nước và soát vé Hà Nội","MaCN":"CN01"},{"MaBP":"BP03","TenBP":"Kỹ thuật Phòng chiếu HN","MoTa":"Vận hành máy chiếu, âm thanh và bảo trì Hà Nội","MaCN":"CN01"},{"MaBP":"BP04","TenBP":"Vận hành & Bán hàng HCM","MoTa":"Điều hành quầy vé và dịch vụ khách hàng TP.HCM","MaCN":"CN02"},{"MaBP":"BP05","TenBP":"Vận hành & Kỹ thuật HP","MoTa":"Điều hành phòng chiếu và bán hàng Hải Phòng","MaCN":"CN03"}]},{"name":"NHAN_SU","tier":2,"subsystem":2,"description":"Hồ sơ nhân sự chuẩn 3NF (liên kết chi nhánh qua Bộ phận)","columns":[{"name":"MaNS","type":"VARCHAR(10)","notnull":false,"pk":1},{"name":"HoTen","type":"NVARCHAR(100)","notnull":true,"pk":0},{"name":"GioiTinh","type":"NVARCHAR(10)","notnull":false,"pk":0},{"name":"NgaySinh","type":"DATE","notnull":false,"pk":0},{"name":"SDT","type":"VARCHAR(15)","notnull":true,"pk":0},{"name":"ChucVu","type":"NVARCHAR(50)","notnull":true,"pk":0},{"name":"LuongCoBan","type":"DECIMAL(12,2)","notnull":true,"pk":0},{"name":"MaBP","type":"VARCHAR(10)","notnull":true,"pk":0},{"name":"MaQuanLy","type":"VARCHAR(10)","notnull":false,"pk":0}],"fks":[{"from":"MaQuanLy","table":"NHAN_SU","to":"MaNS"},{"from":"MaBP","table":"BO_PHAN","to":"MaBP"}],"rows":[{"MaNS":"NS01","HoTen":"Nguyễn Hoàng Hải","GioiTinh":"Nam","NgaySinh":"1991-03-15","SDT":"0901112233","ChucVu":"Giám đốc chi nhánh","LuongCoBan":22000000,"MaBP":"BP01","MaQuanLy":null},{"MaNS":"NS02","HoTen":"Trần Thu Hà","GioiTinh":"Nữ","NgaySinh":"1996-07-20","SDT":"0902223344","ChucVu":"Kế toán trưởng","LuongCoBan":12500000,"MaBP":"BP01","MaQuanLy":"NS01"},{"MaNS":"NS03","HoTen":"Lê Thị Bình","GioiTinh":"Nữ","NgaySinh":"1999-09-03","SDT":"0903334455","ChucVu":"Thu ngân quầy vé","LuongCoBan":7800000,"MaBP":"BP02","MaQuanLy":"NS01"},{"MaNS":"NS04","HoTen":"Phạm Văn Cường","GioiTinh":"Nam","NgaySinh":"1994-01-25","SDT":"0904445566","ChucVu":"Trưởng kỹ thuật","LuongCoBan":13500000,"MaBP":"BP03","MaQuanLy":"NS01"},{"MaNS":"NS05","HoTen":"Ngô Văn Em","GioiTinh":"Nam","NgaySinh":"2001-06-08","SDT":"0905556677","ChucVu":"Nhân viên bán F&B","LuongCoBan":6500000,"MaBP":"BP02","MaQuanLy":"NS03"},{"MaNS":"NS06","HoTen":"Vũ Thị Hoa","GioiTinh":"Nữ","NgaySinh":"1993-11-12","SDT":"0906667788","ChucVu":"Quản lý cơ sở HCM","LuongCoBan":18000000,"MaBP":"BP04","MaQuanLy":null},{"MaNS":"NS07","HoTen":"Hoàng Minh Tuấn","GioiTinh":"Nam","NgaySinh":"2000-04-18","SDT":"0907778899","ChucVu":"Nhân viên quầy HCM","LuongCoBan":6800000,"MaBP":"BP04","MaQuanLy":"NS06"},{"MaNS":"NS08","HoTen":"Đặng Quốc Bảo","GioiTinh":"Nam","NgaySinh":"1995-08-30","SDT":"0908889900","ChucVu":"Trưởng ca Hải Phòng","LuongCoBan":11000000,"MaBP":"BP05","MaQuanLy":null}]},{"name":"KHACH_HANG","tier":2,"subsystem":2,"description":"Hồ sơ khách hàng thành viên tích hợp đặt vé & khuyến mãi","columns":[{"name":"MaKH","type":"VARCHAR(10)","notnull":false,"pk":1},{"name":"HoTen","type":"NVARCHAR(100)","notnull":true,"pk":0},{"name":"SDT","type":"VARCHAR(15)","notnull":true,"pk":0},{"name":"Email","type":"VARCHAR(100)","notnull":false,"pk":0},{"name":"NgaySinh","type":"DATE","notnull":false,"pk":0},{"name":"MaLoaiTV","type":"VARCHAR(10)","notnull":true,"pk":0}],"fks":[{"from":"MaLoaiTV","table":"LOAI_THANH_VIEN","to":"MaLoaiTV"}],"rows":[{"MaKH":"KH01","HoTen":"Nguyễn Văn An","SDT":"0911000001","Email":"an.nguyen@gmail.com","NgaySinh":"1995-02-14","MaLoaiTV":"LTV04"},{"MaKH":"KH02","HoTen":"Trần Thị Bích","SDT":"0911000002","Email":"bich.tran@gmail.com","NgaySinh":"1998-07-22","MaLoaiTV":"LTV03"},{"MaKH":"KH03","HoTen":"Lê Hoàng Nam","SDT":"0911000003","Email":"nam.le@gmail.com","NgaySinh":"2001-10-05","MaLoaiTV":"LTV02"},{"MaKH":"KH04","HoTen":"Phạm Minh Châu","SDT":"0911000004","Email":"chau.pham@gmail.com","NgaySinh":"1999-12-19","MaLoaiTV":"LTV01"},{"MaKH":"KH05","HoTen":"Lý Quốc Khánh","SDT":"0911000005","Email":"khanh.ly@gmail.com","NgaySinh":"1992-05-11","MaLoaiTV":"LTV04"},{"MaKH":"KH06","HoTen":"Đỗ Thu Trang","SDT":"0911000006","Email":"trang.do@gmail.com","NgaySinh":"2002-08-27","MaLoaiTV":"LTV02"},{"MaKH":"KH07","HoTen":"Bùi Tuấn Kiệt","SDT":"0911000007","Email":"kiet.bui@gmail.com","NgaySinh":"1997-03-09","MaLoaiTV":"LTV03"},{"MaKH":"KH08","HoTen":"Vũ Ngọc Ánh","SDT":"0911000008","Email":"anh.vu@gmail.com","NgaySinh":"2003-11-02","MaLoaiTV":"LTV01"}]},{"name":"PHONG_CHIEU","tier":2,"subsystem":3,"description":"Phòng chiếu phim (2D, Dolby 7.1, IMAX, Gold Class) thuộc chi nhánh","columns":[{"name":"MaPhong","type":"VARCHAR(10)","notnull":false,"pk":1},{"name":"TenPhong","type":"NVARCHAR(50)","notnull":true,"pk":0},{"name":"LoaiPhong","type":"NVARCHAR(50)","notnull":true,"pk":0},{"name":"SucChua","type":"INT","notnull":true,"pk":0},{"name":"TinhTrang","type":"NVARCHAR(50)","notnull":false,"pk":0},{"name":"MaCN","type":"VARCHAR(10)","notnull":false,"pk":0}],"fks":[{"from":"MaCN","table":"CHI_NHANH","to":"MaCN"}],"rows":[{"MaPhong":"PC01","TenPhong":"Cinema 01 - Standard","LoaiPhong":"2D Standard","SucChua":120,"TinhTrang":"Hoạt động","MaCN":"CN01"},{"MaPhong":"PC02","TenPhong":"Cinema 02 - Dolby","LoaiPhong":"3D Dolby 7.1","SucChua":150,"TinhTrang":"Hoạt động","MaCN":"CN01"},{"MaPhong":"PC03","TenPhong":"Cinema 03 - IMAX","LoaiPhong":"IMAX Laser","SucChua":220,"TinhTrang":"Hoạt động","MaCN":"CN01"},{"MaPhong":"PC04","TenPhong":"Cinema 04 - GoldClass","LoaiPhong":"Gold Class","SucChua":80,"TinhTrang":"Hoạt động","MaCN":"CN02"},{"MaPhong":"PC05","TenPhong":"Cinema 05 - Lạch Tray","LoaiPhong":"2D Standard","SucChua":130,"TinhTrang":"Hoạt động","MaCN":"CN03"}]},{"name":"GHE","tier":2,"subsystem":1,"description":"Sơ đồ ghế chi tiết từng phòng chiếu kèm trạng thái vận hành","columns":[{"name":"MaGhe","type":"VARCHAR(10)","notnull":false,"pk":1},{"name":"SoGhe","type":"VARCHAR(10)","notnull":true,"pk":0},{"name":"HangGhe","type":"VARCHAR(5)","notnull":true,"pk":0},{"name":"TrangThaiGhe","type":"NVARCHAR(30)","notnull":false,"pk":0},{"name":"MaPhong","type":"VARCHAR(10)","notnull":true,"pk":0},{"name":"MaLoaiGhe","type":"VARCHAR(10)","notnull":true,"pk":0}],"fks":[{"from":"MaLoaiGhe","table":"LOAI_GHE","to":"MaLoaiGhe"},{"from":"MaPhong","table":"PHONG_CHIEU","to":"MaPhong"}],"rows":[{"MaGhe":"G01","SoGhe":"A01","HangGhe":"A","TrangThaiGhe":"Hoạt động","MaPhong":"PC01","MaLoaiGhe":"LG01"},{"MaGhe":"G02","SoGhe":"A02","HangGhe":"A","TrangThaiGhe":"Hoạt động","MaPhong":"PC01","MaLoaiGhe":"LG01"},{"MaGhe":"G03","SoGhe":"B05","HangGhe":"B","TrangThaiGhe":"Hoạt động","MaPhong":"PC01","MaLoaiGhe":"LG02"},{"MaGhe":"G04","SoGhe":"C08","HangGhe":"C","TrangThaiGhe":"Hoạt động","MaPhong":"PC01","MaLoaiGhe":"LG03"},{"MaGhe":"G05","SoGhe":"A01","HangGhe":"A","TrangThaiGhe":"Hoạt động","MaPhong":"PC02","MaLoaiGhe":"LG01"},{"MaGhe":"G06","SoGhe":"B02","HangGhe":"B","TrangThaiGhe":"Hoạt động","MaPhong":"PC02","MaLoaiGhe":"LG02"},{"MaGhe":"G07","SoGhe":"D05","HangGhe":"D","TrangThaiGhe":"Hoạt động","MaPhong":"PC02","MaLoaiGhe":"LG03"},{"MaGhe":"G08","SoGhe":"E01","HangGhe":"E","TrangThaiGhe":"Hoạt động","MaPhong":"PC03","MaLoaiGhe":"LG02"},{"MaGhe":"G09","SoGhe":"E02","HangGhe":"E","TrangThaiGhe":"Hoạt động","MaPhong":"PC03","MaLoaiGhe":"LG02"},{"MaGhe":"G10","SoGhe":"F06","HangGhe":"F","TrangThaiGhe":"Hoạt động","MaPhong":"PC03","MaLoaiGhe":"LG03"},{"MaGhe":"G11","SoGhe":"A03","HangGhe":"A","TrangThaiGhe":"Hoạt động","MaPhong":"PC04","MaLoaiGhe":"LG02"},{"MaGhe":"G12","SoGhe":"B04","HangGhe":"B","TrangThaiGhe":"Hoạt động","MaPhong":"PC04","MaLoaiGhe":"LG03"},{"MaGhe":"G13","SoGhe":"A01","HangGhe":"A","TrangThaiGhe":"Hoạt động","MaPhong":"PC05","MaLoaiGhe":"LG01"},{"MaGhe":"G14","SoGhe":"A02","HangGhe":"A","TrangThaiGhe":"Bảo trì","MaPhong":"PC05","MaLoaiGhe":"LG01"}]},{"name":"SU_KIEN","tier":2,"subsystem":4,"description":"Sự kiện công chiếu Premiere & giao lưu gắn với chiến dịch và phim","columns":[{"name":"MaSK","type":"VARCHAR(10)","notnull":false,"pk":1},{"name":"TenSK","type":"NVARCHAR(150)","notnull":true,"pk":0},{"name":"NgayToChuc","type":"DATE","notnull":true,"pk":0},{"name":"DiaDiem","type":"NVARCHAR(200)","notnull":false,"pk":0},{"name":"ChiPhiDuKien","type":"DECIMAL(15,2)","notnull":false,"pk":0},{"name":"MaCD","type":"VARCHAR(10)","notnull":true,"pk":0},{"name":"MaPhim","type":"VARCHAR(10)","notnull":true,"pk":0}],"fks":[{"from":"MaPhim","table":"PHIM","to":"MaPhim"},{"from":"MaCD","table":"CHIEN_DICH","to":"MaCD"}],"rows":[{"MaSK":"SK01","TenSK":"Họp báo & Công chiếu Premiere phim Mai","NgayToChuc":"2026-02-10","DiaDiem":"Sảnh lớn Rạp Thủy Lợi - Hà Nội","ChiPhiDuKien":38000000,"MaCD":"CD03","MaPhim":"P01"},{"MaSK":"SK02","TenSK":"Đêm trải nghiệm IMAX Dune: Hành Tinh Cát 2","NgayToChuc":"2026-09-05","DiaDiem":"Phòng IMAX Cinema 03 - Hà Nội","ChiPhiDuKien":52000000,"MaCD":"CD02","MaPhim":"P03"},{"MaSK":"SK03","TenSK":"Giao lưu đoàn làm phim Lật Mặt 7","NgayToChuc":"2026-05-10","DiaDiem":"Sảnh sự kiện Rạp Thủy Lợi TP.HCM","ChiPhiDuKien":45000000,"MaCD":"CD01","MaPhim":"P04"},{"MaSK":"SK04","TenSK":"Suất chiếu tri ân lịch sử Đào, Phở và Piano","NgayToChuc":"2026-02-20","DiaDiem":"Cinema 01 - Hà Nội","ChiPhiDuKien":22000000,"MaCD":"CD03","MaPhim":"P02"}]},{"name":"KHUYEN_MAI","tier":2,"subsystem":4,"description":"Chương trình voucher & ưu đãi phát hành theo chiến dịch","columns":[{"name":"MaKM","type":"VARCHAR(10)","notnull":false,"pk":1},{"name":"TenKM","type":"NVARCHAR(150)","notnull":true,"pk":0},{"name":"LoaiKM","type":"NVARCHAR(50)","notnull":false,"pk":0},{"name":"GiaTriGiam","type":"DECIMAL(10,2)","notnull":true,"pk":0},{"name":"NgayBatDau","type":"DATE","notnull":true,"pk":0},{"name":"NgayKetThuc","type":"DATE","notnull":true,"pk":0},{"name":"MaCD","type":"VARCHAR(10)","notnull":false,"pk":0},{"name":"MaKH","type":"VARCHAR(10)","notnull":false,"pk":0}],"fks":[{"from":"MaKH","table":"KHACH_HANG","to":"MaKH"},{"from":"MaCD","table":"CHIEN_DICH","to":"MaCD"}],"rows":[{"MaKM":"KM01","TenKM":"Ưu đãi Học sinh Sinh viên Hè","LoaiKM":"Giảm trực tiếp","GiaTriGiam":20000,"NgayBatDau":"2026-05-01","NgayKetThuc":"2026-06-30","MaCD":"CD01","MaKH":null},{"MaKM":"KM02","TenKM":"Voucher Bom Tấn IMAX Mùa Thu","LoaiKM":"Phần trăm","GiaTriGiam":20,"NgayBatDau":"2026-09-01","NgayKetThuc":"2026-10-31","MaCD":"CD02","MaKH":"KH01"},{"MaKM":"KM03","TenKM":"Tri ân VIP Tháng Phim Việt","LoaiKM":"Giảm trực tiếp","GiaTriGiam":30000,"NgayBatDau":"2026-02-05","NgayKetThuc":"2026-03-05","MaCD":"CD03","MaKH":"KH05"},{"MaKM":"KM04","TenKM":"Combo Đôi Cuối Năm","LoaiKM":"Phần trăm","GiaTriGiam":15,"NgayBatDau":"2026-11-15","NgayKetThuc":"2026-12-31","MaCD":"CD04","MaKH":null}]},{"name":"HOP_DONG","tier":2,"subsystem":4,"description":"Hợp đồng kinh tế ký kết với đối tác và nhà phát hành","columns":[{"name":"MaHD","type":"VARCHAR(10)","notnull":false,"pk":1},{"name":"SoHopDong","type":"VARCHAR(30)","notnull":true,"pk":0},{"name":"NgayKy","type":"DATE","notnull":true,"pk":0},{"name":"NgayHieuLuc","type":"DATE","notnull":true,"pk":0},{"name":"NgayHetHan","type":"DATE","notnull":true,"pk":0},{"name":"GiaTriHopDong","type":"DECIMAL(15,2)","notnull":true,"pk":0},{"name":"MaDT","type":"VARCHAR(10)","notnull":true,"pk":0}],"fks":[{"from":"MaDT","table":"DOI_TAC","to":"MaDT"}],"rows":[{"MaHD":"HDO01","SoHopDong":"HD-2026/01-CJHK","NgayKy":"2026-01-10","NgayHieuLuc":"2026-01-15","NgayHetHan":"2026-08-31","GiaTriHopDong":180000000,"MaDT":"DT01"},{"MaHD":"HDO02","SoHopDong":"HD-2026/02-GALAXY","NgayKy":"2026-02-01","NgayHieuLuc":"2026-02-15","NgayHetHan":"2026-12-31","GiaTriHopDong":260000000,"MaDT":"DT02"},{"MaHD":"HDO03","SoHopDong":"HD-2026/03-HARMAN","NgayKy":"2026-01-20","NgayHieuLuc":"2026-02-01","NgayHetHan":"2027-02-01","GiaTriHopDong":195000000,"MaDT":"DT03"},{"MaHD":"HDO04","SoHopDong":"HD-2026/04-PEPSI","NgayKy":"2026-03-01","NgayHieuLuc":"2026-03-05","NgayHetHan":"2027-03-05","GiaTriHopDong":140000000,"MaDT":"DT05"}]},{"name":"CA_LAM_VIEC","tier":3,"subsystem":2,"description":"Phân ca trực nhân sự (hỗ trợ cả ca đêm qua 00:00)","columns":[{"name":"MaCa","type":"VARCHAR(10)","notnull":false,"pk":1},{"name":"TenCa","type":"NVARCHAR(50)","notnull":true,"pk":0},{"name":"GioBatDau","type":"TIME","notnull":true,"pk":0},{"name":"GioKetThuc","type":"TIME","notnull":true,"pk":0},{"name":"MaNS","type":"VARCHAR(10)","notnull":true,"pk":0}],"fks":[{"from":"MaNS","table":"NHAN_SU","to":"MaNS"}],"rows":[{"MaCa":"CA01","TenCa":"Ca Sáng","GioBatDau":"08:00:00","GioKetThuc":"14:00:00","MaNS":"NS03"},{"MaCa":"CA02","TenCa":"Ca Chiều","GioBatDau":"14:00:00","GioKetThuc":"20:00:00","MaNS":"NS05"},{"MaCa":"CA03","TenCa":"Ca Tối","GioBatDau":"18:00:00","GioKetThuc":"23:30:00","MaNS":"NS07"},{"MaCa":"CA04","TenCa":"Ca Đêm Kỹ Thuật","GioBatDau":"22:00:00","GioKetThuc":"02:00:00","MaNS":"NS04"}]},{"name":"SUAT_CHIEU","tier":3,"subsystem":1,"description":"Lịch suất chiếu nối Phim & Phòng chiếu (hỗ trợ suất khuya qua 00:00)","columns":[{"name":"MaSuatChieu","type":"VARCHAR(10)","notnull":false,"pk":1},{"name":"NgayChieu","type":"DATE","notnull":true,"pk":0},{"name":"GioBatDau","type":"TIME","notnull":true,"pk":0},{"name":"GioKetThuc","type":"TIME","notnull":true,"pk":0},{"name":"GiaVeCoBan","type":"DECIMAL(12,2)","notnull":true,"pk":0},{"name":"MaPhim","type":"VARCHAR(10)","notnull":true,"pk":0},{"name":"MaPhong","type":"VARCHAR(10)","notnull":true,"pk":0}],"fks":[{"from":"MaPhong","table":"PHONG_CHIEU","to":"MaPhong"},{"from":"MaPhim","table":"PHIM","to":"MaPhim"}],"rows":[{"MaSuatChieu":"SC01","NgayChieu":"2026-10-25","GioBatDau":"18:00:00","GioKetThuc":"20:20:00","GiaVeCoBan":90000,"MaPhim":"P01","MaPhong":"PC01"},{"MaSuatChieu":"SC02","NgayChieu":"2026-10-25","GioBatDau":"20:30:00","GioKetThuc":"22:50:00","GiaVeCoBan":105000,"MaPhim":"P01","MaPhong":"PC02"},{"MaSuatChieu":"SC03","NgayChieu":"2026-10-26","GioBatDau":"17:30:00","GioKetThuc":"19:20:00","GiaVeCoBan":80000,"MaPhim":"P02","MaPhong":"PC01"},{"MaSuatChieu":"SC04","NgayChieu":"2026-10-26","GioBatDau":"19:45:00","GioKetThuc":"22:10:00","GiaVeCoBan":95000,"MaPhim":"P04","MaPhong":"PC04"},{"MaSuatChieu":"SC05","NgayChieu":"2026-10-26","GioBatDau":"19:00:00","GioKetThuc":"21:55:00","GiaVeCoBan":130000,"MaPhim":"P03","MaPhong":"PC03"},{"MaSuatChieu":"SC06","NgayChieu":"2026-10-26","GioBatDau":"22:30:00","GioKetThuc":"01:16:00","GiaVeCoBan":135000,"MaPhim":"P03","MaPhong":"PC03"},{"MaSuatChieu":"SC07","NgayChieu":"2026-10-27","GioBatDau":"18:30:00","GioKetThuc":"20:55:00","GiaVeCoBan":85000,"MaPhim":"P04","MaPhong":"PC05"}]},{"name":"HOA_DON_TONG","tier":3,"subsystem":2,"description":"Hóa đơn giao dịch tổng hợp (vé xem phim & dịch vụ F&B)","columns":[{"name":"MaHD","type":"VARCHAR(10)","notnull":false,"pk":1},{"name":"NgayLap","type":"DATETIME","notnull":true,"pk":0},{"name":"MaKH","type":"VARCHAR(10)","notnull":false,"pk":0},{"name":"MaNS","type":"VARCHAR(10)","notnull":true,"pk":0},{"name":"MaKM","type":"VARCHAR(10)","notnull":false,"pk":0}],"fks":[{"from":"MaKM","table":"KHUYEN_MAI","to":"MaKM"},{"from":"MaNS","table":"NHAN_SU","to":"MaNS"},{"from":"MaKH","table":"KHACH_HANG","to":"MaKH"}],"rows":[{"MaHD":"HD01","NgayLap":"2026-10-25 17:35:00","MaKH":"KH01","MaNS":"NS03","MaKM":"KM02"},{"MaHD":"HD02","NgayLap":"2026-10-25 20:05:00","MaKH":"KH01","MaNS":"NS03","MaKM":null},{"MaHD":"HD03","NgayLap":"2026-10-26 17:05:00","MaKH":"KH02","MaNS":"NS03","MaKM":null},{"MaHD":"HD04","NgayLap":"2026-10-26 18:30:00","MaKH":"KH05","MaNS":"NS05","MaKM":"KM03"},{"MaHD":"HD05","NgayLap":"2026-10-26 19:20:00","MaKH":"KH03","MaNS":"NS07","MaKM":"KM01"},{"MaHD":"HD06","NgayLap":"2026-10-26 22:10:00","MaKH":null,"MaNS":"NS03","MaKM":null},{"MaHD":"HD07","NgayLap":"2026-10-27 18:00:00","MaKH":"KH04","MaNS":"NS08","MaKM":null}]},{"name":"THANH_TOAN","tier":3,"subsystem":2,"description":"Lịch sử giao dịch thanh toán đa phương thức (1:N với Hóa đơn)","columns":[{"name":"MaThanhToan","type":"VARCHAR(10)","notnull":false,"pk":1},{"name":"PhuongThucThanhToan","type":"NVARCHAR(50)","notnull":true,"pk":0},{"name":"NgayThanhToan","type":"DATETIME","notnull":true,"pk":0},{"name":"SoTien","type":"DECIMAL(15,2)","notnull":true,"pk":0},{"name":"TrangThaiTT","type":"NVARCHAR(50)","notnull":false,"pk":0},{"name":"MaHD","type":"VARCHAR(10)","notnull":false,"pk":0}],"fks":[{"from":"MaHD","table":"HOA_DON_TONG","to":"MaHD"}],"rows":[{"MaThanhToan":"TT01","PhuongThucThanhToan":"Ví MoMo","NgayThanhToan":"2026-10-25 17:36:00","SoTien":325000,"TrangThaiTT":"Thành công","MaHD":"HD01"},{"MaThanhToan":"TT02","PhuongThucThanhToan":"Chuyển khoản","NgayThanhToan":"2026-10-25 20:06:00","SoTien":135000,"TrangThaiTT":"Thành công","MaHD":"HD02"},{"MaThanhToan":"TT03","PhuongThucThanhToan":"Tiền mặt","NgayThanhToan":"2026-10-25 20:08:00","SoTien":120000,"TrangThaiTT":"Thành công","MaHD":"HD02"},{"MaThanhToan":"TT04","PhuongThucThanhToan":"Thẻ ngân hàng","NgayThanhToan":"2026-10-26 17:06:00","SoTien":255000,"TrangThaiTT":"Thành công","MaHD":"HD03"},{"MaThanhToan":"TT05","PhuongThucThanhToan":"VNPay QR","NgayThanhToan":"2026-10-26 18:31:00","SoTien":465000,"TrangThaiTT":"Thành công","MaHD":"HD04"},{"MaThanhToan":"TT06","PhuongThucThanhToan":"Ví MoMo","NgayThanhToan":"2026-10-26 19:21:00","SoTien":210000,"TrangThaiTT":"Thành công","MaHD":"HD05"},{"MaThanhToan":"TT07","PhuongThucThanhToan":"Tiền mặt","NgayThanhToan":"2026-10-26 22:12:00","SoTien":165000,"TrangThaiTT":"Thành công","MaHD":"HD06"},{"MaThanhToan":"TT08","PhuongThucThanhToan":"Thẻ ngân hàng","NgayThanhToan":"2026-10-27 18:02:00","SoTien":85000,"TrangThaiTT":"Thất bại","MaHD":"HD07"}]},{"name":"VE","tier":3,"subsystem":1,"description":"Chứng từ vé xem phim (ràng buộc UNIQUE chống đặt trùng ghế)","columns":[{"name":"MaVe","type":"VARCHAR(10)","notnull":false,"pk":1},{"name":"NgayDat","type":"DATETIME","notnull":true,"pk":0},{"name":"GiaVe","type":"DECIMAL(12,2)","notnull":true,"pk":0},{"name":"TrangThaiVe","type":"NVARCHAR(50)","notnull":true,"pk":0},{"name":"MaSuatChieu","type":"VARCHAR(10)","notnull":true,"pk":0},{"name":"MaGhe","type":"VARCHAR(10)","notnull":true,"pk":0},{"name":"MaKH","type":"VARCHAR(10)","notnull":false,"pk":0},{"name":"MaThanhToan","type":"VARCHAR(10)","notnull":false,"pk":0}],"fks":[{"from":"MaThanhToan","table":"THANH_TOAN","to":"MaThanhToan"},{"from":"MaKH","table":"KHACH_HANG","to":"MaKH"},{"from":"MaGhe","table":"GHE","to":"MaGhe"},{"from":"MaSuatChieu","table":"SUAT_CHIEU","to":"MaSuatChieu"}],"rows":[{"MaVe":"VE01","NgayDat":"2026-10-25 17:35:00","GiaVe":90000,"TrangThaiVe":"Đã thanh toán","MaSuatChieu":"SC01","MaGhe":"G01","MaKH":"KH01","MaThanhToan":"TT01"},{"MaVe":"VE02","NgayDat":"2026-10-25 17:35:00","GiaVe":90000,"TrangThaiVe":"Đã thanh toán","MaSuatChieu":"SC01","MaGhe":"G02","MaKH":"KH01","MaThanhToan":"TT01"},{"MaVe":"VE03","NgayDat":"2026-10-25 20:05:00","GiaVe":135000,"TrangThaiVe":"Đã thanh toán","MaSuatChieu":"SC02","MaGhe":"G06","MaKH":"KH01","MaThanhToan":"TT02"},{"MaVe":"VE04","NgayDat":"2026-10-26 17:05:00","GiaVe":80000,"TrangThaiVe":"Đã thanh toán","MaSuatChieu":"SC03","MaGhe":"G01","MaKH":"KH02","MaThanhToan":"TT04"},{"MaVe":"VE05","NgayDat":"2026-10-26 17:05:00","GiaVe":110000,"TrangThaiVe":"Đã thanh toán","MaSuatChieu":"SC03","MaGhe":"G03","MaKH":"KH02","MaThanhToan":"TT04"},{"MaVe":"VE06","NgayDat":"2026-10-26 18:30:00","GiaVe":160000,"TrangThaiVe":"Đã thanh toán","MaSuatChieu":"SC05","MaGhe":"G08","MaKH":"KH05","MaThanhToan":"TT05"},{"MaVe":"VE07","NgayDat":"2026-10-26 18:30:00","GiaVe":160000,"TrangThaiVe":"Đã thanh toán","MaSuatChieu":"SC05","MaGhe":"G09","MaKH":"KH05","MaThanhToan":"TT05"},{"MaVe":"VE08","NgayDat":"2026-10-26 19:20:00","GiaVe":125000,"TrangThaiVe":"Đã thanh toán","MaSuatChieu":"SC04","MaGhe":"G11","MaKH":"KH03","MaThanhToan":"TT06"},{"MaVe":"VE09","NgayDat":"2026-10-26 22:10:00","GiaVe":165000,"TrangThaiVe":"Đã thanh toán","MaSuatChieu":"SC06","MaGhe":"G08","MaKH":null,"MaThanhToan":"TT07"},{"MaVe":"VE10","NgayDat":"2026-10-27 18:00:00","GiaVe":85000,"TrangThaiVe":"Đã hủy","MaSuatChieu":"SC07","MaGhe":"G13","MaKH":"KH04","MaThanhToan":null}]},{"name":"CHI_TIET_BAN_SP","tier":3,"subsystem":2,"description":"Chi tiết mặt hàng F&B bán kèm trên từng hóa đơn","columns":[{"name":"MaHD","type":"VARCHAR(10)","notnull":true,"pk":1},{"name":"MaSP","type":"VARCHAR(10)","notnull":true,"pk":2},{"name":"SoLuong","type":"INT","notnull":true,"pk":0},{"name":"DonGiaBan","type":"DECIMAL(12,2)","notnull":true,"pk":0}],"fks":[{"from":"MaSP","table":"SAN_PHAM_KHO","to":"MaSP"},{"from":"MaHD","table":"HOA_DON_TONG","to":"MaHD"}],"rows":[{"MaHD":"HD01","MaSP":"SP06","SoLuong":1,"DonGiaBan":145000},{"MaHD":"HD02","MaSP":"SP01","SoLuong":1,"DonGiaBan":60000},{"MaHD":"HD02","MaSP":"SP03","SoLuong":2,"DonGiaBan":30000},{"MaHD":"HD03","MaSP":"SP02","SoLuong":1,"DonGiaBan":65000},{"MaHD":"HD04","MaSP":"SP06","SoLuong":1,"DonGiaBan":145000},{"MaHD":"HD05","MaSP":"SP05","SoLuong":1,"DonGiaBan":85000}]},{"name":"THIET_BI","tier":3,"subsystem":3,"description":"Thiết bị kỹ thuật lắp đặt tại từng phòng chiếu","columns":[{"name":"MaTB","type":"VARCHAR(10)","notnull":false,"pk":1},{"name":"TenTB","type":"NVARCHAR(100)","notnull":true,"pk":0},{"name":"HangSanXuat","type":"NVARCHAR(100)","notnull":false,"pk":0},{"name":"NgayLapDat","type":"DATE","notnull":true,"pk":0},{"name":"GiaMua","type":"DECIMAL(15,2)","notnull":false,"pk":0},{"name":"TinhTrang","type":"NVARCHAR(50)","notnull":false,"pk":0},{"name":"MaPhong","type":"VARCHAR(10)","notnull":true,"pk":0},{"name":"MaLoaiTB","type":"VARCHAR(10)","notnull":true,"pk":0}],"fks":[{"from":"MaLoaiTB","table":"LOAI_THIET_BI","to":"MaLoaiTB"},{"from":"MaPhong","table":"PHONG_CHIEU","to":"MaPhong"}],"rows":[{"MaTB":"TB01","TenTB":"Máy chiếu Laser Christie 4K","HangSanXuat":"Christie","NgayLapDat":"2025-01-15","GiaMua":950000000,"TinhTrang":"Hoạt động tốt","MaPhong":"PC01","MaLoaiTB":"LTB01"},{"MaTB":"TB02","TenTB":"Dàn âm thanh JBL Cinema 7.1","HangSanXuat":"JBL Harman","NgayLapDat":"2025-01-15","GiaMua":280000000,"TinhTrang":"Hoạt động tốt","MaPhong":"PC01","MaLoaiTB":"LTB02"},{"MaTB":"TB03","TenTB":"Máy chiếu Barco Smart Laser","HangSanXuat":"Barco","NgayLapDat":"2025-03-10","GiaMua":1100000000,"TinhTrang":"Hoạt động tốt","MaPhong":"PC02","MaLoaiTB":"LTB01"},{"MaTB":"TB04","TenTB":"Hệ thống xử lý Dolby Atmos CP950","HangSanXuat":"Dolby","NgayLapDat":"2025-03-10","GiaMua":420000000,"TinhTrang":"Hoạt động tốt","MaPhong":"PC02","MaLoaiTB":"LTB02"},{"MaTB":"TB05","TenTB":"Máy chiếu đôi IMAX GT Laser","HangSanXuat":"IMAX Corp","NgayLapDat":"2025-05-20","GiaMua":3200000000,"TinhTrang":"Cần theo dõi","MaPhong":"PC03","MaLoaiTB":"LTB01"},{"MaTB":"TB06","TenTB":"Điều hòa trung tâm Daikin VRV","HangSanXuat":"Daikin","NgayLapDat":"2025-05-20","GiaMua":360000000,"TinhTrang":"Hoạt động tốt","MaPhong":"PC04","MaLoaiTB":"LTB03"},{"MaTB":"TB07","TenTB":"Máy chiếu NEC Digital Cinema","HangSanXuat":"NEC","NgayLapDat":"2025-08-01","GiaMua":820000000,"TinhTrang":"Hoạt động tốt","MaPhong":"PC05","MaLoaiTB":"LTB01"}]},{"name":"BAO_TRI","tier":3,"subsystem":3,"description":"Nhật ký bảo dưỡng định kỳ/đột xuất và chi phí kỹ thuật","columns":[{"name":"MaBaoTri","type":"VARCHAR(10)","notnull":false,"pk":1},{"name":"MaTB","type":"VARCHAR(10)","notnull":true,"pk":0},{"name":"NgayBaoTri","type":"DATE","notnull":true,"pk":0},{"name":"LoaiBaoTri","type":"NVARCHAR(50)","notnull":true,"pk":0},{"name":"ChiPhiBaoTri","type":"DECIMAL(15,2)","notnull":true,"pk":0},{"name":"DonViThucHien","type":"NVARCHAR(150)","notnull":false,"pk":0},{"name":"KetQua","type":"NVARCHAR(100)","notnull":false,"pk":0}],"fks":[{"from":"MaTB","table":"THIET_BI","to":"MaTB"}],"rows":[{"MaBaoTri":"BT01","MaTB":"TB01","NgayBaoTri":"2026-06-15","LoaiBaoTri":"Định kỳ","ChiPhiBaoTri":3500000,"DonViThucHien":"Đội Kỹ thuật Nội bộ","KetQua":"Đạt chuẩn độ sáng"},{"MaBaoTri":"BT02","MaTB":"TB02","NgayBaoTri":"2026-07-10","LoaiBaoTri":"Định kỳ","ChiPhiBaoTri":2200000,"DonViThucHien":"JBL Harman Việt Nam","KetQua":"Cân chỉnh âm thanh tốt"},{"MaBaoTri":"BT03","MaTB":"TB03","NgayBaoTri":"2026-08-20","LoaiBaoTri":"Định kỳ","ChiPhiBaoTri":4200000,"DonViThucHien":"Barco Service Center","KetQua":"Hoạt động ổn định"},{"MaBaoTri":"BT04","MaTB":"TB05","NgayBaoTri":"2026-09-12","LoaiBaoTri":"Đột xuất","ChiPhiBaoTri":11500000,"DonViThucHien":"Chuyên gia IMAX Khu vực","KetQua":"Đã thay cụm tản nhiệt"},{"MaBaoTri":"BT05","MaTB":"TB05","NgayBaoTri":"2026-10-18","LoaiBaoTri":"Định kỳ","ChiPhiBaoTri":7000000,"DonViThucHien":"Chuyên gia IMAX Khu vực","KetQua":"Hiệu chuẩn quang học chuẩn"},{"MaBaoTri":"BT06","MaTB":"TB06","NgayBaoTri":"2026-10-05","LoaiBaoTri":"Định kỳ","ChiPhiBaoTri":1800000,"DonViThucHien":"Daikin Vietnam Service","KetQua":"Vệ sinh dàn lạnh hoàn tất"}]},{"name":"SU_CO","tier":3,"subsystem":3,"description":"Hồ sơ sự cố kỹ thuật phòng chiếu và tiến độ khắc phục","columns":[{"name":"MaSuCo","type":"VARCHAR(10)","notnull":false,"pk":1},{"name":"MaTB","type":"VARCHAR(10)","notnull":true,"pk":0},{"name":"NgayPhatHien","type":"DATE","notnull":true,"pk":0},{"name":"MoTaSuCo","type":"NVARCHAR(255)","notnull":true,"pk":0},{"name":"MucDoNghiemTrong","type":"NVARCHAR(50)","notnull":true,"pk":0},{"name":"ChiPhiXuLy","type":"DECIMAL(15,2)","notnull":false,"pk":0},{"name":"TrangThaiXuLy","type":"NVARCHAR(50)","notnull":false,"pk":0}],"fks":[{"from":"MaTB","table":"THIET_BI","to":"MaTB"}],"rows":[{"MaSuCo":"SCO01","MaTB":"TB02","NgayPhatHien":"2026-07-08","MoTaSuCo":"Nhiễu tín hiệu loa vòm kênh trái","MucDoNghiemTrong":"Thấp","ChiPhiXuLy":800000,"TrangThaiXuLy":"Đã khắc phục"},{"MaSuCo":"SCO02","MaTB":"TB05","NgayPhatHien":"2026-09-11","MoTaSuCo":"Cảnh báo nhiệt độ bóng Laser vượt ngưỡng","MucDoNghiemTrong":"Nghiêm trọng","ChiPhiXuLy":9500000,"TrangThaiXuLy":"Đã khắc phục"},{"MaSuCo":"SCO03","MaTB":"TB04","NgayPhatHien":"2026-10-24","MoTaSuCo":"Trễ đồng bộ âm thanh 40ms đầu suất chiếu","MucDoNghiemTrong":"Trung bình","ChiPhiXuLy":1500000,"TrangThaiXuLy":"Đang xử lý"}]},{"name":"DOANH_THU","tier":3,"subsystem":3,"description":"Tổng hợp doanh thu vé & dịch vụ theo từng suất chiếu","columns":[{"name":"MaDoanhThu","type":"VARCHAR(10)","notnull":false,"pk":1},{"name":"MaSuatChieu","type":"VARCHAR(10)","notnull":true,"pk":0},{"name":"NgayGhiNhan","type":"DATE","notnull":true,"pk":0},{"name":"SoVeBan","type":"INT","notnull":true,"pk":0},{"name":"DoanhThuVe","type":"DECIMAL(15,2)","notnull":true,"pk":0},{"name":"DoanhThuDichVu","type":"DECIMAL(15,2)","notnull":false,"pk":0},{"name":"TongDoanhThu","type":"DECIMAL(15,2)","notnull":true,"pk":0}],"fks":[{"from":"MaSuatChieu","table":"SUAT_CHIEU","to":"MaSuatChieu"}],"rows":[{"MaDoanhThu":"DTH01","MaSuatChieu":"SC01","NgayGhiNhan":"2026-10-25","SoVeBan":620,"DoanhThuVe":55800000,"DoanhThuDichVu":22200000,"TongDoanhThu":78000000},{"MaDoanhThu":"DTH02","MaSuatChieu":"SC02","NgayGhiNhan":"2026-10-25","SoVeBan":440,"DoanhThuVe":46200000,"DoanhThuDichVu":17800000,"TongDoanhThu":64000000},{"MaDoanhThu":"DTH03","MaSuatChieu":"SC03","NgayGhiNhan":"2026-10-26","SoVeBan":450,"DoanhThuVe":36000000,"DoanhThuDichVu":12000000,"TongDoanhThu":48000000},{"MaDoanhThu":"DTH04","MaSuatChieu":"SC04","NgayGhiNhan":"2026-10-26","SoVeBan":420,"DoanhThuVe":39900000,"DoanhThuDichVu":16100000,"TongDoanhThu":56000000},{"MaDoanhThu":"DTH05","MaSuatChieu":"SC05","NgayGhiNhan":"2026-10-26","SoVeBan":500,"DoanhThuVe":65000000,"DoanhThuDichVu":27000000,"TongDoanhThu":92000000},{"MaDoanhThu":"DTH06","MaSuatChieu":"SC06","NgayGhiNhan":"2026-10-26","SoVeBan":360,"DoanhThuVe":48600000,"DoanhThuDichVu":17400000,"TongDoanhThu":66000000},{"MaDoanhThu":"DTH07","MaSuatChieu":"SC07","NgayGhiNhan":"2026-10-27","SoVeBan":340,"DoanhThuVe":28900000,"DoanhThuDichVu":11100000,"TongDoanhThu":40000000}]},{"name":"DOI_TAC_SU_KIEN","tier":3,"subsystem":4,"description":"Bảng trung gian M-N ghi nhận vai trò & mức tài trợ sự kiện","columns":[{"name":"MaSK","type":"VARCHAR(10)","notnull":true,"pk":1},{"name":"MaDT","type":"VARCHAR(10)","notnull":true,"pk":2},{"name":"VaiTro","type":"NVARCHAR(100)","notnull":true,"pk":0},{"name":"GiaTriTaiTro","type":"DECIMAL(15,2)","notnull":false,"pk":0}],"fks":[{"from":"MaDT","table":"DOI_TAC","to":"MaDT"},{"from":"MaSK","table":"SU_KIEN","to":"MaSK"}],"rows":[{"MaSK":"SK01","MaDT":"DT01","VaiTro":"Đồng tổ chức & Mời nghệ sĩ","GiaTriTaiTro":25000000},{"MaSK":"SK01","MaDT":"DT04","VaiTro":"Bảo trợ truyền thông độc quyền","GiaTriTaiTro":0},{"MaSK":"SK02","MaDT":"DT05","VaiTro":"Nhà tài trợ Kim Cương F&B","GiaTriTaiTro":35000000},{"MaSK":"SK03","MaDT":"DT02","VaiTro":"Nhà phát hành đồng tài trợ","GiaTriTaiTro":20000000},{"MaSK":"SK03","MaDT":"DT05","VaiTro":"Nhà tài trợ Vàng đồ uống","GiaTriTaiTro":15000000}]},{"name":"HOP_DONG_PHIM","tier":3,"subsystem":4,"description":"Chi tiết phí bản quyền và tỷ lệ chia sẻ doanh thu từng phim","columns":[{"name":"MaHD","type":"VARCHAR(10)","notnull":true,"pk":1},{"name":"MaPhim","type":"VARCHAR(10)","notnull":true,"pk":2},{"name":"GiaBanQuyen","type":"DECIMAL(15,2)","notnull":true,"pk":0},{"name":"TyLeChiaDoanhThu","type":"DECIMAL(5,2)","notnull":true,"pk":0}],"fks":[{"from":"MaPhim","table":"PHIM","to":"MaPhim"},{"from":"MaHD","table":"HOP_DONG","to":"MaHD"}],"rows":[{"MaHD":"HDO01","MaPhim":"P01","GiaBanQuyen":95000000,"TyLeChiaDoanhThu":55},{"MaHD":"HDO01","MaPhim":"P02","GiaBanQuyen":45000000,"TyLeChiaDoanhThu":45},{"MaHD":"HDO02","MaPhim":"P03","GiaBanQuyen":150000000,"TyLeChiaDoanhThu":52.5},{"MaHD":"HDO02","MaPhim":"P04","GiaBanQuyen":85000000,"TyLeChiaDoanhThu":50},{"MaHD":"HDO02","MaPhim":"P05","GiaBanQuyen":90000000,"TyLeChiaDoanhThu":50}]}],"views":[{"name":"VW_KHACH_HANG_DIEM","tier":4,"subsystem":0,"description":"Tính điểm tích lũy động theo hạng thẻ (chỉ cộng giao dịch Thành công)","columns":[{"name":"MaKH","type":"VARCHAR(10)","notnull":false,"pk":0},{"name":"HoTen","type":"NVARCHAR(100)","notnull":false,"pk":0},{"name":"SDT","type":"VARCHAR(15)","notnull":false,"pk":0},{"name":"TenLoaiTV","type":"NVARCHAR(50)","notnull":false,"pk":0},{"name":"TongDiemTichLuy","type":"COMPUTED","notnull":false,"pk":0}],"fks":[],"rows":[{"MaKH":"KH01","HoTen":"Nguyễn Văn An","SDT":"0911000001","TenLoaiTV":"VIP","TongDiemTichLuy":58000},{"MaKH":"KH02","HoTen":"Trần Thị Bích","SDT":"0911000002","TenLoaiTV":"Gold","TongDiemTichLuy":15300},{"MaKH":"KH03","HoTen":"Lê Hoàng Nam","SDT":"0911000003","TenLoaiTV":"Silver","TongDiemTichLuy":8400},{"MaKH":"KH04","HoTen":"Phạm Minh Châu","SDT":"0911000004","TenLoaiTV":"Standard","TongDiemTichLuy":0},{"MaKH":"KH05","HoTen":"Lý Quốc Khánh","SDT":"0911000005","TenLoaiTV":"VIP","TongDiemTichLuy":46500},{"MaKH":"KH06","HoTen":"Đỗ Thu Trang","SDT":"0911000006","TenLoaiTV":"Silver","TongDiemTichLuy":0},{"MaKH":"KH07","HoTen":"Bùi Tuấn Kiệt","SDT":"0911000007","TenLoaiTV":"Gold","TongDiemTichLuy":0},{"MaKH":"KH08","HoTen":"Vũ Ngọc Ánh","SDT":"0911000008","TenLoaiTV":"Standard","TongDiemTichLuy":0}]},{"name":"VW_HOA_DON_TONG_TIEN","tier":4,"subsystem":0,"description":"Tổng hợp Tiền dịch vụ + Tiền vé theo đúng MaHD (chống nhân bản fan-out)","columns":[{"name":"MaHD","type":"VARCHAR(10)","notnull":false,"pk":0},{"name":"NgayLap","type":"DATETIME","notnull":false,"pk":0},{"name":"MaKH","type":"VARCHAR(10)","notnull":false,"pk":0},{"name":"MaNS","type":"VARCHAR(10)","notnull":false,"pk":0},{"name":"TienDichVu","type":"COMPUTED","notnull":false,"pk":0},{"name":"TienVe","type":"COMPUTED","notnull":false,"pk":0},{"name":"TongTienTruocGiam","type":"COMPUTED","notnull":false,"pk":0}],"fks":[],"rows":[{"MaHD":"HD01","NgayLap":"2026-10-25 17:35:00","MaKH":"KH01","MaNS":"NS03","TienDichVu":145000,"TienVe":180000,"TongTienTruocGiam":325000},{"MaHD":"HD02","NgayLap":"2026-10-25 20:05:00","MaKH":"KH01","MaNS":"NS03","TienDichVu":120000,"TienVe":135000,"TongTienTruocGiam":255000},{"MaHD":"HD03","NgayLap":"2026-10-26 17:05:00","MaKH":"KH02","MaNS":"NS03","TienDichVu":65000,"TienVe":190000,"TongTienTruocGiam":255000},{"MaHD":"HD04","NgayLap":"2026-10-26 18:30:00","MaKH":"KH05","MaNS":"NS05","TienDichVu":145000,"TienVe":320000,"TongTienTruocGiam":465000},{"MaHD":"HD05","NgayLap":"2026-10-26 19:20:00","MaKH":"KH03","MaNS":"NS07","TienDichVu":85000,"TienVe":125000,"TongTienTruocGiam":210000},{"MaHD":"HD06","NgayLap":"2026-10-26 22:10:00","MaKH":null,"MaNS":"NS03","TienDichVu":0,"TienVe":165000,"TongTienTruocGiam":165000},{"MaHD":"HD07","NgayLap":"2026-10-27 18:00:00","MaKH":"KH04","MaNS":"NS08","TienDichVu":0,"TienVe":0,"TongTienTruocGiam":0}]},{"name":"VW_CHI_TIET_BAN_SP","tier":4,"subsystem":0,"description":"Thành tiền chi tiết từng mặt hàng F&B trên hóa đơn","columns":[{"name":"MaHD","type":"VARCHAR(10)","notnull":false,"pk":0},{"name":"MaSP","type":"VARCHAR(10)","notnull":false,"pk":0},{"name":"TenSP","type":"NVARCHAR(100)","notnull":false,"pk":0},{"name":"DonViTinh","type":"NVARCHAR(30)","notnull":false,"pk":0},{"name":"SoLuong","type":"INT","notnull":false,"pk":0},{"name":"DonGiaBan","type":"DECIMAL(12,2)","notnull":false,"pk":0},{"name":"ThanhTien","type":"COMPUTED","notnull":false,"pk":0}],"fks":[],"rows":[{"MaHD":"HD01","MaSP":"SP06","TenSP":"Combo Couple VIP + Ly Limited","DonViTinh":"Combo","SoLuong":1,"DonGiaBan":145000,"ThanhTien":145000},{"MaHD":"HD02","MaSP":"SP01","TenSP":"Bắp rang bơ lớn","DonViTinh":"Hộp","SoLuong":1,"DonGiaBan":60000,"ThanhTien":60000},{"MaHD":"HD02","MaSP":"SP03","TenSP":"Pepsi tươi 500ml","DonViTinh":"Ly","SoLuong":2,"DonGiaBan":30000,"ThanhTien":60000},{"MaHD":"HD03","MaSP":"SP02","TenSP":"Bắp phô mai Hokkaido","DonViTinh":"Hộp","SoLuong":1,"DonGiaBan":65000,"ThanhTien":65000},{"MaHD":"HD04","MaSP":"SP06","TenSP":"Combo Couple VIP + Ly Limited","DonViTinh":"Combo","SoLuong":1,"DonGiaBan":145000,"ThanhTien":145000},{"MaHD":"HD05","MaSP":"SP05","TenSP":"Combo Solo (1 Bắp + 1 Nước)","DonViTinh":"Combo","SoLuong":1,"DonGiaBan":85000,"ThanhTien":85000}]}],"queries":[{"id":1,"code":"Câu 1 / PH1-C1","subsystem":1,"techCategory":"JOIN","techLabel":"Truy vấn kết nối nhiều bảng (JOIN)","businessGoal":"Liệt kê các suất chiếu của bộ phim 'Mai' kèm thông tin phòng chiếu và giá vé.","dsqh":"KETQUA = π_{TenPhim, TenPhong, NgayChieu, GioBatDau, GiaVeCoBan}(σ_{TenPhim = N'Mai'}(SUAT_CHIEU ⋈ PHIM ⋈ PHONG_CHIEU))","sql":"SELECT p.TenPhim, pc.TenPhong, sc.NgayChieu, sc.GioBatDau, sc.GiaVeCoBan\nFROM SUAT_CHIEU sc\nJOIN PHIM p ON sc.MaPhim = p.MaPhim\nJOIN PHONG_CHIEU pc ON sc.MaPhong = pc.MaPhong\nWHERE p.TenPhim = N'Mai';","rows":[{"TenPhim":"Mai","TenPhong":"Cinema 01 - Standard","NgayChieu":"2026-10-25","GioBatDau":"18:00:00","GiaVeCoBan":90000},{"TenPhim":"Mai","TenPhong":"Cinema 02 - Dolby","NgayChieu":"2026-10-25","GioBatDau":"20:30:00","GiaVeCoBan":105000}]},{"id":2,"code":"Câu 2 / PH1-C2","subsystem":1,"techCategory":"JOIN","techLabel":"Truy vấn kết nối 4 bảng (JOIN)","businessGoal":"Tra cứu danh sách vé đã đặt của khách thành viên kèm họ tên khách hàng, số ghế và ngày chiếu.","dsqh":"KETQUA = π_{MaVe, HoTen, SoGhe, NgayChieu, GiaVe}(VE ⋈ KHACH_HANG ⋈ GHE ⋈ SUAT_CHIEU)","sql":"SELECT v.MaVe, kh.HoTen, g.SoGhe, sc.NgayChieu, v.GiaVe\nFROM VE v\nJOIN KHACH_HANG kh ON v.MaKH = kh.MaKH\nJOIN GHE g ON v.MaGhe = g.MaGhe\nJOIN SUAT_CHIEU sc ON v.MaSuatChieu = sc.MaSuatChieu;","rows":[{"MaVe":"VE01","HoTen":"Nguyễn Văn An","SoGhe":"A01","NgayChieu":"2026-10-25","GiaVe":90000},{"MaVe":"VE02","HoTen":"Nguyễn Văn An","SoGhe":"A02","NgayChieu":"2026-10-25","GiaVe":90000},{"MaVe":"VE03","HoTen":"Nguyễn Văn An","SoGhe":"B02","NgayChieu":"2026-10-25","GiaVe":135000},{"MaVe":"VE04","HoTen":"Trần Thị Bích","SoGhe":"A01","NgayChieu":"2026-10-26","GiaVe":80000},{"MaVe":"VE05","HoTen":"Trần Thị Bích","SoGhe":"B05","NgayChieu":"2026-10-26","GiaVe":110000},{"MaVe":"VE06","HoTen":"Lý Quốc Khánh","SoGhe":"E01","NgayChieu":"2026-10-26","GiaVe":160000},{"MaVe":"VE07","HoTen":"Lý Quốc Khánh","SoGhe":"E02","NgayChieu":"2026-10-26","GiaVe":160000},{"MaVe":"VE08","HoTen":"Lê Hoàng Nam","SoGhe":"A03","NgayChieu":"2026-10-26","GiaVe":125000},{"MaVe":"VE10","HoTen":"Phạm Minh Châu","SoGhe":"A01","NgayChieu":"2026-10-27","GiaVe":85000}]},{"id":3,"code":"Câu 3 / PH1-C3","subsystem":1,"techCategory":"GROUP","techLabel":"Gom nhóm & hàm tổng hợp (GROUP BY)","businessGoal":"Thống kê tổng số vé bán ra và tổng doanh thu tiền vé trực tiếp theo từng bộ phim.","dsqh":"KETQUA = γ_{TenPhim; COUNT(MaVe) -> TongVeBan, SUM(GiaVe) -> TongDoanhThu}(PHIM ⋈ SUAT_CHIEU ⋈ VE)","sql":"SELECT p.TenPhim, COUNT(v.MaVe) AS TongVeBan, SUM(v.GiaVe) AS TongDoanhThu\nFROM PHIM p\nJOIN SUAT_CHIEU sc ON p.MaPhim = sc.MaPhim\nJOIN VE v ON sc.MaSuatChieu = v.MaSuatChieu\nGROUP BY p.TenPhim;","rows":[{"TenPhim":"Dune: Hành Tinh Cát 2","TongVeBan":3,"TongDoanhThu":485000},{"TenPhim":"Lật Mặt 7: Một Điều Ước","TongVeBan":2,"TongDoanhThu":210000},{"TenPhim":"Mai","TongVeBan":3,"TongDoanhThu":315000},{"TenPhim":"Đào, Phở và Piano","TongVeBan":2,"TongDoanhThu":190000}]},{"id":4,"code":"Câu 4 / PH1-C4","subsystem":1,"techCategory":"GROUP","techLabel":"Gom nhóm có điều kiện lọc (HAVING)","businessGoal":"Tìm các khách hàng thân thiết đã mua từ 2 vé trở lên kèm tổng số tiền chi trả.","dsqh":"KETQUA = σ_{SoVeDaMua >= 2}(γ_{MaKH, HoTen; COUNT(MaVe) -> SoVeDaMua, SUM(GiaVe) -> TongTien}(KHACH_HANG ⋈ VE))","sql":"SELECT kh.MaKH, kh.HoTen, COUNT(v.MaVe) AS SoVeDaMua, SUM(v.GiaVe) AS TongTien\nFROM KHACH_HANG kh\nJOIN VE v ON kh.MaKH = v.MaKH\nGROUP BY kh.MaKH, kh.HoTen\nHAVING COUNT(v.MaVe) >= 2;","rows":[{"MaKH":"KH01","HoTen":"Nguyễn Văn An","SoVeDaMua":3,"TongTien":315000},{"MaKH":"KH02","HoTen":"Trần Thị Bích","SoVeDaMua":2,"TongTien":190000},{"MaKH":"KH05","HoTen":"Lý Quốc Khánh","SoVeDaMua":2,"TongTien":320000}]},{"id":5,"code":"Câu 5 / PH1-C5","subsystem":1,"techCategory":"SUBQUERY","techLabel":"Truy vấn lồng (Subquery / NOT IN)","businessGoal":"Tìm các bộ phim hiện chưa có suất chiếu nào được xếp lịch.","dsqh":"KETQUA = π_{MaPhim, TenPhim}(PHIM) − π_{MaPhim, TenPhim}(PHIM ⋈ SUAT_CHIEU)","sql":"SELECT MaPhim, TenPhim\nFROM PHIM\nWHERE MaPhim NOT IN (SELECT DISTINCT MaPhim FROM SUAT_CHIEU WHERE MaPhim IS NOT NULL);","rows":[{"MaPhim":"P05","TenPhim":"Địa Đạo: Mặt Trời Trong Bóng Tối"},{"MaPhim":"P06","TenPhim":"Thám Tử Kiên: Kỳ Án Không Đầu"}]},{"id":6,"code":"Câu 6 / PH2-C1","subsystem":2,"techCategory":"SINGLE","techLabel":"Truy vấn trên 1 bảng","businessGoal":"Lọc danh sách nhân viên có mức lương cơ bản trên 7.000.000 VNĐ.","dsqh":"KETQUA = π_{MaNS, HoTen, ChucVu, LuongCoBan}(σ_{LuongCoBan > 7000000}(NHAN_SU))","sql":"SELECT MaNS, HoTen, ChucVu, LuongCoBan\nFROM NHAN_SU\nWHERE LuongCoBan > 7000000;","rows":[{"MaNS":"NS01","HoTen":"Nguyễn Hoàng Hải","ChucVu":"Giám đốc chi nhánh","LuongCoBan":22000000},{"MaNS":"NS02","HoTen":"Trần Thu Hà","ChucVu":"Kế toán trưởng","LuongCoBan":12500000},{"MaNS":"NS03","HoTen":"Lê Thị Bình","ChucVu":"Thu ngân quầy vé","LuongCoBan":7800000},{"MaNS":"NS04","HoTen":"Phạm Văn Cường","ChucVu":"Trưởng kỹ thuật","LuongCoBan":13500000},{"MaNS":"NS06","HoTen":"Vũ Thị Hoa","ChucVu":"Quản lý cơ sở HCM","LuongCoBan":18000000},{"MaNS":"NS08","HoTen":"Đặng Quốc Bảo","ChucVu":"Trưởng ca Hải Phòng","LuongCoBan":11000000}]},{"id":7,"code":"Câu 7 / PH2-C2","subsystem":2,"techCategory":"JOIN","techLabel":"Truy vấn kết nối nhiều bảng (JOIN)","businessGoal":"Hiển thị hóa đơn kèm tên khách hàng, hạng thẻ thành viên và mức chiết khấu.","dsqh":"KETQUA = π_{MaHD, NgayLap, HoTen, TenLoaiTV, ChietKhau}(HOA_DON_TONG ⋈ KHACH_HANG ⋈ LOAI_THANH_VIEN)","sql":"SELECT hd.MaHD, hd.NgayLap, kh.HoTen, ltv.TenLoaiTV, ltv.ChietKhau\nFROM HOA_DON_TONG hd\nJOIN KHACH_HANG kh ON hd.MaKH = kh.MaKH\nJOIN LOAI_THANH_VIEN ltv ON kh.MaLoaiTV = ltv.MaLoaiTV;","rows":[{"MaHD":"HD01","NgayLap":"2026-10-25 17:35:00","HoTen":"Nguyễn Văn An","TenLoaiTV":"VIP","ChietKhau":15},{"MaHD":"HD02","NgayLap":"2026-10-25 20:05:00","HoTen":"Nguyễn Văn An","TenLoaiTV":"VIP","ChietKhau":15},{"MaHD":"HD03","NgayLap":"2026-10-26 17:05:00","HoTen":"Trần Thị Bích","TenLoaiTV":"Gold","ChietKhau":10},{"MaHD":"HD04","NgayLap":"2026-10-26 18:30:00","HoTen":"Lý Quốc Khánh","TenLoaiTV":"VIP","ChietKhau":15},{"MaHD":"HD05","NgayLap":"2026-10-26 19:20:00","HoTen":"Lê Hoàng Nam","TenLoaiTV":"Silver","ChietKhau":5},{"MaHD":"HD07","NgayLap":"2026-10-27 18:00:00","HoTen":"Phạm Minh Châu","TenLoaiTV":"Standard","ChietKhau":0}]},{"id":8,"code":"Câu 8 / PH2-C3","subsystem":2,"techCategory":"JOIN","techLabel":"Truy vấn kết nối 3 bảng (JOIN)","businessGoal":"Liệt kê hồ sơ nhân sự kèm tên bộ phận và tên chi nhánh làm việc.","dsqh":"KETQUA = π_{MaNS, HoTen, ChucVu, TenBP, TenCN}(NHAN_SU ⋈ BO_PHAN ⋈ CHI_NHANH)","sql":"SELECT ns.MaNS, ns.HoTen, ns.ChucVu, bp.TenBP, cn.TenCN\nFROM NHAN_SU ns\nJOIN BO_PHAN bp ON ns.MaBP = bp.MaBP\nJOIN CHI_NHANH cn ON bp.MaCN = cn.MaCN;","rows":[{"MaNS":"NS01","HoTen":"Nguyễn Hoàng Hải","ChucVu":"Giám đốc chi nhánh","TenBP":"Ban Quản lý & Kế toán HN","TenCN":"Rạp Thủy Lợi Cinema - Hà Nội"},{"MaNS":"NS02","HoTen":"Trần Thu Hà","ChucVu":"Kế toán trưởng","TenBP":"Ban Quản lý & Kế toán HN","TenCN":"Rạp Thủy Lợi Cinema - Hà Nội"},{"MaNS":"NS03","HoTen":"Lê Thị Bình","ChucVu":"Thu ngân quầy vé","TenBP":"Vận hành Quầy vé & F&B HN","TenCN":"Rạp Thủy Lợi Cinema - Hà Nội"},{"MaNS":"NS04","HoTen":"Phạm Văn Cường","ChucVu":"Trưởng kỹ thuật","TenBP":"Kỹ thuật Phòng chiếu HN","TenCN":"Rạp Thủy Lợi Cinema - Hà Nội"},{"MaNS":"NS05","HoTen":"Ngô Văn Em","ChucVu":"Nhân viên bán F&B","TenBP":"Vận hành Quầy vé & F&B HN","TenCN":"Rạp Thủy Lợi Cinema - Hà Nội"},{"MaNS":"NS06","HoTen":"Vũ Thị Hoa","ChucVu":"Quản lý cơ sở HCM","TenBP":"Vận hành & Bán hàng HCM","TenCN":"Rạp Thủy Lợi Cinema - TP.HCM"},{"MaNS":"NS07","HoTen":"Hoàng Minh Tuấn","ChucVu":"Nhân viên quầy HCM","TenBP":"Vận hành & Bán hàng HCM","TenCN":"Rạp Thủy Lợi Cinema - TP.HCM"},{"MaNS":"NS08","HoTen":"Đặng Quốc Bảo","ChucVu":"Trưởng ca Hải Phòng","TenBP":"Vận hành & Kỹ thuật HP","TenCN":"Rạp Thủy Lợi Cinema - Hải Phòng"}]},{"id":9,"code":"Câu 9 / PH2-C4","subsystem":2,"techCategory":"GROUP","techLabel":"Gom nhóm & Tính tổng (GROUP BY)","businessGoal":"Thống kê số lượng nhân viên và tổng quỹ lương theo từng chi nhánh.","dsqh":"KETQUA = γ_{TenCN; COUNT(MaNS) -> SoNhanVien, SUM(LuongCoBan) -> TongQuyLuong}(CHI_NHANH ⋈ BO_PHAN ⋈ NHAN_SU)","sql":"SELECT cn.TenCN, COUNT(ns.MaNS) AS SoNhanVien, SUM(ns.LuongCoBan) AS TongQuyLuong\nFROM CHI_NHANH cn\nJOIN BO_PHAN bp ON cn.MaCN = bp.MaCN\nJOIN NHAN_SU ns ON bp.MaBP = ns.MaBP\nGROUP BY cn.TenCN;","rows":[{"TenCN":"Rạp Thủy Lợi Cinema - Hà Nội","SoNhanVien":5,"TongQuyLuong":62300000},{"TenCN":"Rạp Thủy Lợi Cinema - Hải Phòng","SoNhanVien":1,"TongQuyLuong":11000000},{"TenCN":"Rạp Thủy Lợi Cinema - TP.HCM","SoNhanVien":2,"TongQuyLuong":24800000}]},{"id":10,"code":"Câu 10 / PH2-C5","subsystem":2,"techCategory":"SUBQUERY","techLabel":"Truy vấn lồng (Subquery so sánh > AVG)","businessGoal":"Tìm các sản phẩm bắp nước có đơn giá cao hơn đơn giá trung bình và đã từng được bán.","dsqh":"KETQUA = π_{MaSP, TenSP, DonGia}((SAN_PHAM_KHO ⋈_{DonGia > GiaTB} γ_{AVG(DonGia) -> GiaTB}(SAN_PHAM_KHO)) ⋈ CHI_TIET_BAN_SP)","sql":"SELECT DISTINCT sp.MaSP, sp.TenSP, sp.DonGia\nFROM SAN_PHAM_KHO sp\nJOIN CHI_TIET_BAN_SP ct ON sp.MaSP = ct.MaSP\nWHERE sp.DonGia > (SELECT AVG(DonGia) FROM SAN_PHAM_KHO);","rows":[{"MaSP":"SP06","TenSP":"Combo Couple VIP + Ly Limited","DonGia":145000},{"MaSP":"SP05","TenSP":"Combo Solo (1 Bắp + 1 Nước)","DonGia":85000}]},{"id":11,"code":"Câu 11 / PH3-C1","subsystem":3,"techCategory":"JOIN","techLabel":"Truy vấn kết nối 3 bảng (JOIN)","businessGoal":"Liệt kê danh sách thiết bị kỹ thuật kèm phòng chiếu và nhóm thiết bị.","dsqh":"KETQUA = π_{MaTB, TenTB, TenPhong, TenLoaiTB, TinhTrang}(THIET_BI ⋈ PHONG_CHIEU ⋈ LOAI_THIET_BI)","sql":"SELECT tb.MaTB, tb.TenTB, pc.TenPhong, ltb.TenLoaiTB, tb.TinhTrang\nFROM THIET_BI tb\nJOIN PHONG_CHIEU pc ON tb.MaPhong = pc.MaPhong\nJOIN LOAI_THIET_BI ltb ON tb.MaLoaiTB = ltb.MaLoaiTB;","rows":[{"MaTB":"TB01","TenTB":"Máy chiếu Laser Christie 4K","TenPhong":"Cinema 01 - Standard","TenLoaiTB":"Máy chiếu kỹ thuật số","TinhTrang":"Hoạt động tốt"},{"MaTB":"TB02","TenTB":"Dàn âm thanh JBL Cinema 7.1","TenPhong":"Cinema 01 - Standard","TenLoaiTB":"Hệ thống âm thanh","TinhTrang":"Hoạt động tốt"},{"MaTB":"TB03","TenTB":"Máy chiếu Barco Smart Laser","TenPhong":"Cinema 02 - Dolby","TenLoaiTB":"Máy chiếu kỹ thuật số","TinhTrang":"Hoạt động tốt"},{"MaTB":"TB04","TenTB":"Hệ thống xử lý Dolby Atmos CP950","TenPhong":"Cinema 02 - Dolby","TenLoaiTB":"Hệ thống âm thanh","TinhTrang":"Hoạt động tốt"},{"MaTB":"TB05","TenTB":"Máy chiếu đôi IMAX GT Laser","TenPhong":"Cinema 03 - IMAX","TenLoaiTB":"Máy chiếu kỹ thuật số","TinhTrang":"Cần theo dõi"},{"MaTB":"TB06","TenTB":"Điều hòa trung tâm Daikin VRV","TenPhong":"Cinema 04 - GoldClass","TenLoaiTB":"Điều hòa & Chiếu sáng","TinhTrang":"Hoạt động tốt"},{"MaTB":"TB07","TenTB":"Máy chiếu NEC Digital Cinema","TenPhong":"Cinema 05 - Lạch Tray","TenLoaiTB":"Máy chiếu kỹ thuật số","TinhTrang":"Hoạt động tốt"}]},{"id":12,"code":"Câu 12 / PH3-C2","subsystem":3,"techCategory":"GROUP","techLabel":"Gom nhóm có điều kiện lọc (GROUP BY / HAVING)","businessGoal":"Thống kê các bộ phim có tổng doanh thu vượt trên 100.000.000 VNĐ.","dsqh":"KETQUA = σ_{TongDoanhThuPhim > 100000000}(γ_{TenPhim; SUM(TongDoanhThu) -> TongDoanhThuPhim}(DOANH_THU ⋈ SUAT_CHIEU ⋈ PHIM))","sql":"SELECT p.TenPhim, SUM(dt.TongDoanhThu) AS TongDoanhThuPhim\nFROM DOANH_THU dt\nJOIN SUAT_CHIEU sc ON dt.MaSuatChieu = sc.MaSuatChieu\nJOIN PHIM p ON sc.MaPhim = p.MaPhim\nGROUP BY p.TenPhim\nHAVING SUM(dt.TongDoanhThu) > 100000000;","rows":[{"TenPhim":"Dune: Hành Tinh Cát 2","TongDoanhThuPhim":158000000},{"TenPhim":"Mai","TongDoanhThuPhim":142000000}]},{"id":13,"code":"Câu 13 / PH3-C3","subsystem":3,"techCategory":"GROUP","techLabel":"Gom nhóm đa bảng (LEFT JOIN + GROUP BY)","businessGoal":"Tổng hợp số lần bảo trì và tổng chi phí kỹ thuật theo từng phòng chiếu (kể cả phòng chưa bảo trì).","dsqh":"KETQUA = γ_{TenPhong; COUNT(MaBaoTri) -> SoLanBaoTri, SUM(ChiPhiBaoTri) -> TongChiPhiBaoTri}(PHONG_CHIEU ⟕ THIET_BI ⟕ BAO_TRI)","sql":"SELECT pc.TenPhong, COUNT(DISTINCT bt.MaBaoTri) AS SoLanBaoTri, ISNULL(SUM(bt.ChiPhiBaoTri), 0) AS TongChiPhiBaoTri\nFROM PHONG_CHIEU pc\nLEFT JOIN THIET_BI tb ON pc.MaPhong = tb.MaPhong\nLEFT JOIN BAO_TRI bt ON tb.MaTB = bt.MaTB\nGROUP BY pc.TenPhong;","rows":[{"TenPhong":"Cinema 01 - Standard","SoLanBaoTri":2,"TongChiPhiBaoTri":5700000},{"TenPhong":"Cinema 02 - Dolby","SoLanBaoTri":1,"TongChiPhiBaoTri":4200000},{"TenPhong":"Cinema 03 - IMAX","SoLanBaoTri":2,"TongChiPhiBaoTri":18500000},{"TenPhong":"Cinema 04 - GoldClass","SoLanBaoTri":1,"TongChiPhiBaoTri":1800000},{"TenPhong":"Cinema 05 - Lạch Tray","SoLanBaoTri":0,"TongChiPhiBaoTri":0}]},{"id":14,"code":"Câu 14 / PH3-C4","subsystem":3,"techCategory":"SUBQUERY","techLabel":"Truy vấn lồng (Subquery > AVG)","businessGoal":"Tìm các suất chiếu có tổng doanh thu lớn hơn mức doanh thu trung bình toàn rạp.","dsqh":"KETQUA = π_{MaSuatChieu, TenPhim, TongDoanhThu}((DOANH_THU ⋈_{TongDoanhThu > DoanhThuTB} γ_{AVG(TongDoanhThu) -> DoanhThuTB}(DOANH_THU)) ⋈ SUAT_CHIEU ⋈ PHIM)","sql":"SELECT sc.MaSuatChieu, p.TenPhim, dt.TongDoanhThu\nFROM DOANH_THU dt\nJOIN SUAT_CHIEU sc ON dt.MaSuatChieu = sc.MaSuatChieu\nJOIN PHIM p ON sc.MaPhim = p.MaPhim\nWHERE dt.TongDoanhThu > (SELECT AVG(TongDoanhThu) FROM DOANH_THU);","rows":[{"MaSuatChieu":"SC01","TenPhim":"Mai","TongDoanhThu":78000000},{"MaSuatChieu":"SC02","TenPhim":"Mai","TongDoanhThu":64000000},{"MaSuatChieu":"SC05","TenPhim":"Dune: Hành Tinh Cát 2","TongDoanhThu":92000000},{"MaSuatChieu":"SC06","TenPhim":"Dune: Hành Tinh Cát 2","TongDoanhThu":66000000}]},{"id":15,"code":"Câu 15 / PH3-C5","subsystem":3,"techCategory":"SUBQUERY","techLabel":"Truy vấn lồng cực trị (>= ALL / MAX)","businessGoal":"Xác định thiết bị tiêu tốn tổng chi phí bảo trì lớn nhất.","dsqh":"R = γ_{MaTB, TenTB; SUM(ChiPhiBaoTri) -> TongChiPhi}(THIET_BI ⋈ BAO_TRI); KETQUA = R ⋈_{R.TongChiPhi = MaxCP} γ_{MAX(TongChiPhi) -> MaxCP}(R)","sql":"SELECT tb.MaTB, tb.TenTB, SUM(bt.ChiPhiBaoTri) AS TongChiPhi\nFROM THIET_BI tb\nJOIN BAO_TRI bt ON tb.MaTB = bt.MaTB\nGROUP BY tb.MaTB, tb.TenTB\nHAVING SUM(bt.ChiPhiBaoTri) >= ALL (\n    SELECT SUM(ChiPhiBaoTri) \n    FROM BAO_TRI \n    GROUP BY MaTB\n);","rows":[{"MaTB":"TB05","TenTB":"Máy chiếu đôi IMAX GT Laser","TongChiPhi":18500000}]},{"id":16,"code":"Câu 16 / PH4-C1","subsystem":4,"techCategory":"SINGLE","techLabel":"Truy vấn trên 1 bảng","businessGoal":"Lọc các chiến dịch truyền thông có ngân sách từ 100.000.000 VNĐ trở lên.","dsqh":"KETQUA = π_{MaCD, TenCD, NganSach, KenhTrienKhai}(σ_{NganSach >= 100000000}(CHIEN_DICH))","sql":"SELECT MaCD, TenCD, NganSach, KenhTrienKhai\nFROM CHIEN_DICH\nWHERE NganSach >= 100000000;","rows":[{"MaCD":"CD01","TenCD":"Chào Hè Rực Rỡ 2026","NganSach":150000000,"KenhTrienKhai":"Facebook, TikTok, OOH"},{"MaCD":"CD02","TenCD":"Đại Tiệc Bom Tấn Mùa Thu","NganSach":220000000,"KenhTrienKhai":"TikTok, YouTube, Báo chí"},{"MaCD":"CD04","TenCD":"Lễ Hội Điện Ảnh Cuối Năm","NganSach":120000000,"KenhTrienKhai":"Facebook, TikTok, Zalo OA"}]},{"id":17,"code":"Câu 17 / PH4-C2","subsystem":4,"techCategory":"JOIN","techLabel":"Truy vấn kết nối 3 bảng (JOIN)","businessGoal":"Hiển thị sự kiện ra mắt kèm tên chiến dịch truyền thông và tên bộ phim.","dsqh":"KETQUA = π_{MaSK, TenSK, TenCD, TenPhim, NgayToChuc}(SU_KIEN ⋈ CHIEN_DICH ⋈ PHIM)","sql":"SELECT sk.MaSK, sk.TenSK, cd.TenCD, p.TenPhim, sk.NgayToChuc\nFROM SU_KIEN sk\nJOIN CHIEN_DICH cd ON sk.MaCD = cd.MaCD\nJOIN PHIM p ON sk.MaPhim = p.MaPhim;","rows":[{"MaSK":"SK01","TenSK":"Họp báo & Công chiếu Premiere phim Mai","TenCD":"Tuần Lễ Phim Việt Nam","TenPhim":"Mai","NgayToChuc":"2026-02-10"},{"MaSK":"SK02","TenSK":"Đêm trải nghiệm IMAX Dune: Hành Tinh Cát 2","TenCD":"Đại Tiệc Bom Tấn Mùa Thu","TenPhim":"Dune: Hành Tinh Cát 2","NgayToChuc":"2026-09-05"},{"MaSK":"SK03","TenSK":"Giao lưu đoàn làm phim Lật Mặt 7","TenCD":"Chào Hè Rực Rỡ 2026","TenPhim":"Lật Mặt 7: Một Điều Ước","NgayToChuc":"2026-05-10"},{"MaSK":"SK04","TenSK":"Suất chiếu tri ân lịch sử Đào, Phở và Piano","TenCD":"Tuần Lễ Phim Việt Nam","TenPhim":"Đào, Phở và Piano","NgayToChuc":"2026-02-20"}]},{"id":18,"code":"Câu 18 / PH4-C3","subsystem":4,"techCategory":"JOIN","techLabel":"Truy vấn kết nối 4 bảng (JOIN)","businessGoal":"Tra cứu chi tiết bản quyền phim ký với từng đối tác/nhà phát hành.","dsqh":"KETQUA = π_{TenDT, SoHopDong, TenPhim, GiaBanQuyen, TyLeChiaDoanhThu}(DOI_TAC ⋈ HOP_DONG ⋈ HOP_DONG_PHIM ⋈ PHIM)","sql":"SELECT dt.TenDT, hd.SoHopDong, p.TenPhim, hdp.GiaBanQuyen, hdp.TyLeChiaDoanhThu\nFROM DOI_TAC dt\nJOIN HOP_DONG hd ON dt.MaDT = hd.MaDT\nJOIN HOP_DONG_PHIM hdp ON hd.MaHD = hdp.MaHD\nJOIN PHIM p ON hdp.MaPhim = p.MaPhim;","rows":[{"TenDT":"Công ty Cổ phần CJ HK Entertainment","SoHopDong":"HD-2026/01-CJHK","TenPhim":"Mai","GiaBanQuyen":95000000,"TyLeChiaDoanhThu":55},{"TenDT":"Công ty Cổ phần CJ HK Entertainment","SoHopDong":"HD-2026/01-CJHK","TenPhim":"Đào, Phở và Piano","GiaBanQuyen":45000000,"TyLeChiaDoanhThu":45},{"TenDT":"Công ty TNHH Galaxy Studio","SoHopDong":"HD-2026/02-GALAXY","TenPhim":"Dune: Hành Tinh Cát 2","GiaBanQuyen":150000000,"TyLeChiaDoanhThu":52.5},{"TenDT":"Công ty TNHH Galaxy Studio","SoHopDong":"HD-2026/02-GALAXY","TenPhim":"Lật Mặt 7: Một Điều Ước","GiaBanQuyen":85000000,"TyLeChiaDoanhThu":50},{"TenDT":"Công ty TNHH Galaxy Studio","SoHopDong":"HD-2026/02-GALAXY","TenPhim":"Địa Đạo: Mặt Trời Trong Bóng Tối","GiaBanQuyen":90000000,"TyLeChiaDoanhThu":50}]},{"id":19,"code":"Câu 19 / PH4-C4","subsystem":4,"techCategory":"GROUP","techLabel":"Gom nhóm & Hàm tổng hợp (GROUP BY / HAVING)","businessGoal":"Thống kê tổng số sự kiện và tổng giá trị tài trợ theo từng đối tác có tài trợ tiền mặt (> 0).","dsqh":"KETQUA = σ_{TongGiaTriTaiTro > 0}(γ_{TenDT; COUNT(MaSK) -> SoSuKienThamGia, SUM(GiaTriTaiTro) -> TongGiaTriTaiTro}(DOI_TAC ⋈ DOI_TAC_SU_KIEN))","sql":"SELECT dt.TenDT, COUNT(dtsk.MaSK) AS SoSuKienThamGia, SUM(dtsk.GiaTriTaiTro) AS TongGiaTriTaiTro\nFROM DOI_TAC dt\nJOIN DOI_TAC_SU_KIEN dtsk ON dt.MaDT = dtsk.MaDT\nGROUP BY dt.TenDT\nHAVING SUM(dtsk.GiaTriTaiTro) > 0;","rows":[{"TenDT":"Công ty Cổ phần CJ HK Entertainment","SoSuKienThamGia":1,"TongGiaTriTaiTro":25000000},{"TenDT":"Công ty Suntory PepsiCo Việt Nam","SoSuKienThamGia":2,"TongGiaTriTaiTro":50000000},{"TenDT":"Công ty TNHH Galaxy Studio","SoSuKienThamGia":1,"TongGiaTriTaiTro":20000000}]},{"id":20,"code":"Câu 20 / PH4-C5","subsystem":4,"techCategory":"SUBQUERY","techLabel":"Truy vấn lồng (Subquery > AVG)","businessGoal":"Tìm các mã khuyến mãi thuộc chiến dịch có ngân sách cao hơn ngân sách trung bình.","dsqh":"KETQUA = π_{MaKM, TenKM, GiaTriGiam, TenCD, NganSach}(KHUYEN_MAI ⋈ (CHIEN_DICH ⋈_{NganSach > NganSachTB} γ_{AVG(NganSach) -> NganSachTB}(CHIEN_DICH)))","sql":"SELECT km.MaKM, km.TenKM, km.GiaTriGiam, cd.TenCD, cd.NganSach\nFROM KHUYEN_MAI km\nJOIN CHIEN_DICH cd ON km.MaCD = cd.MaCD\nWHERE cd.NganSach > (SELECT AVG(NganSach) FROM CHIEN_DICH);","rows":[{"MaKM":"KM01","TenKM":"Ưu đãi Học sinh Sinh viên Hè","GiaTriGiam":20000,"TenCD":"Chào Hè Rực Rỡ 2026","NganSach":150000000},{"MaKM":"KM02","TenKM":"Voucher Bom Tấn IMAX Mùa Thu","GiaTriGiam":20,"TenCD":"Đại Tiệc Bom Tấn Mùa Thu","NganSach":220000000}]}]};
+  </script>
+  <script>
+    (function () {
+      const RAW = window.__CINEMA_STUDIO_DATA__;
+      const STORAGE_KEY = "tl_cinema_studio_state_v1";
+      const THEME_KEY = "tl_cinema_studio_theme_v1";
+
+      function deepClone(obj) {
+        return JSON.parse(JSON.stringify(obj));
+      }
+
+      function safeGetStorage(key) {
+        try { return window.localStorage.getItem(key); } catch (e) { return null; }
+      }
+      function safeSetStorage(key, val) {
+        try { window.localStorage.setItem(key, val); } catch (e) { /* ignore sandbox block */ }
+      }
+      function safeRemoveStorage(key) {
+        try { window.localStorage.removeItem(key); } catch (e) { /* ignore */ }
+      }
+
+      function escHtml(v) {
+        if (v === null || v === undefined) return '<span class="kpi-note">NULL</span>';
+        return String(v)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function fmtVnd(n) {
+        const num = Number(n) || 0;
+        return num.toLocaleString("vi-VN") + " đ";
+      }
+
+      function fmtNum(n) {
+        const num = Number(n);
+        if (!Number.isFinite(num)) return String(n);
+        return num.toLocaleString("vi-VN");
+      }
+
+      function showToast(msg) {
+        const box = document.getElementById("toastContainer");
+        const item = document.createElement("div");
+        item.className = "toast";
+        item.textContent = msg;
+        box.appendChild(item);
+        setTimeout(function () {
+          if (item.parentNode) item.parentNode.removeChild(item);
+        }, 3200);
+      }
+
+      const appState = {
+        theme: safeGetStorage(THEME_KEY) || "dark",
+        activeTab: "dashboard",
+        branchFilter: "ALL",
+        tablesMap: {},
+        pos: {
+          selectedShowtime: "SC01",
+          selectedSeats: [],
+          cartFnb: {},
+          customerMode: "member",
+          selectedCustomerId: "KH01",
+          selectedPromoId: "",
+          paymentMethod: "Ví MoMo",
+          isSubmitting: false
+        },
+        queryLab: {
+          sub: "ALL",
+          tech: "ALL",
+          search: "",
+          selectedId: 1,
+          sortCol: "",
+          sortDir: "asc"
+        },
+        schema: {
+          tier: "ALL",
+          search: "",
+          selectedName: "PHIM",
+          rowSearch: ""
+        }
+      };
+
+      function initTablesFromSeed(useSaved) {
+        appState.tablesMap = {};
+        RAW.tables.forEach(function (t) {
+          appState.tablesMap[t.name] = deepClone(t.rows);
+        });
+        if (useSaved) {
+          const saved = safeGetStorage(STORAGE_KEY);
+          if (saved) {
+            try {
+              const parsed = JSON.parse(saved);
+              if (parsed && parsed.tablesMap && parsed.tablesMap.VE) {
+                Object.keys(parsed.tablesMap).forEach(function (k) {
+                  if (appState.tablesMap[k]) appState.tablesMap[k] = parsed.tablesMap[k];
+                });
+              }
+            } catch (e) { /* fallback seed */ }
+          }
+        }
+      }
+
+      function persistTables() {
+        safeSetStorage(STORAGE_KEY, JSON.stringify({ tablesMap: appState.tablesMap }));
+      }
+
+      // Dynamic 3NF Views computed directly from live tablesMap (zero fan-out)
+      function computeViews() {
+        const khList = appState.tablesMap.KHACH_HANG || [];
+        const ltvList = appState.tablesMap.LOAI_THANH_VIEN || [];
+        const hdList = appState.tablesMap.HOA_DON_TONG || [];
+        const ttList = appState.tablesMap.THANH_TOAN || [];
+        const veList = appState.tablesMap.VE || [];
+        const ctList = appState.tablesMap.CHI_TIET_BAN_SP || [];
+        const spList = appState.tablesMap.SAN_PHAM_KHO || [];
+
+        const ltvById = {};
+        ltvList.forEach(function (x) { ltvById[x.MaLoaiTV] = x; });
+        const spById = {};
+        spList.forEach(function (x) { spById[x.MaSP] = x; });
+        const ttById = {};
+        ttList.forEach(function (x) { ttById[x.MaThanhToan] = x; });
+
+        // View 1: VW_KHACH_HANG_DIEM
+        const vwDiem = khList.map(function (kh) {
+          const ltv = ltvById[kh.MaLoaiTV] || { TenLoaiTV: "Standard", TyLeTichDiem: 0 };
+          const hdIds = {};
+          hdList.forEach(function (h) { if (h.MaKH === kh.MaKH) hdIds[h.MaHD] = true; });
+          let pts = 0;
+          ttList.forEach(function (tt) {
+            if (tt.MaHD && hdIds[tt.MaHD] && tt.TrangThaiTT === "Thành công") {
+              pts += (Number(tt.SoTien) * Number(ltv.TyLeTichDiem)) / 100.0;
+            }
+          });
+          return {
+            MaKH: kh.MaKH,
+            HoTen: kh.HoTen,
+            SDT: kh.SDT,
+            TenLoaiTV: ltv.TenLoaiTV,
+            TongDiemTichLuy: Math.round(pts * 100) / 100
+          };
+        });
+
+        // View 2: VW_HOA_DON_TONG_TIEN (anti-fanout aggregation by MaHD)
+        const fnbByHd = {};
+        ctList.forEach(function (ct) {
+          fnbByHd[ct.MaHD] = (fnbByHd[ct.MaHD] || 0) + Number(ct.SoLuong) * Number(ct.DonGiaBan);
+        });
+        const veByHd = {};
+        veList.forEach(function (v) {
+          if (v.TrangThaiVe !== "Đã hủy" && v.MaThanhToan) {
+            const tt = ttById[v.MaThanhToan];
+            if (tt && tt.TrangThaiTT === "Thành công" && tt.MaHD) {
+              veByHd[tt.MaHD] = (veByHd[tt.MaHD] || 0) + Number(v.GiaVe);
+            }
+          }
+        });
+        const vwHoaDon = hdList.map(function (hd) {
+          const tdv = fnbByHd[hd.MaHD] || 0;
+          const tv = veByHd[hd.MaHD] || 0;
+          return {
+            MaHD: hd.MaHD,
+            NgayLap: hd.NgayLap,
+            MaKH: hd.MaKH,
+            MaNS: hd.MaNS,
+            TienDichVu: tdv,
+            TienVe: tv,
+            TongTienTruocGiam: tdv + tv
+          };
+        });
+
+        // View 3: VW_CHI_TIET_BAN_SP
+        const vwCtSp = ctList.map(function (ct) {
+          const sp = spById[ct.MaSP] || { TenSP: ct.MaSP, DonViTinh: "" };
+          return {
+            MaHD: ct.MaHD,
+            MaSP: ct.MaSP,
+            TenSP: sp.TenSP,
+            DonViTinh: sp.DonViTinh,
+            SoLuong: ct.SoLuong,
+            DonGiaBan: ct.DonGiaBan,
+            ThanhTien: Number(ct.SoLuong) * Number(ct.DonGiaBan)
+          };
+        });
+
+        return {
+          VW_KHACH_HANG_DIEM: vwDiem,
+          VW_HOA_DON_TONG_TIEN: vwHoaDon,
+          VW_CHI_TIET_BAN_SP: vwCtSp
+        };
+      }
+
+      function applyTheme() {
+        document.documentElement.setAttribute("data-theme", appState.theme);
+        const btn = document.getElementById("themeToggleBtn");
+        btn.textContent = appState.theme === "dark" ? "Chế độ Sáng" : "Chế độ Tối";
+      }
+
+      function populateStaticSelectors() {
+        const brSel = document.getElementById("branchSelect");
+        brSel.innerHTML = '<option value="ALL">Toàn hệ thống (3 Chi nhánh)</option>';
+        appState.tablesMap.CHI_NHANH.forEach(function (cn) {
+          const opt = document.createElement("option");
+          opt.value = cn.MaCN;
+          opt.textContent = cn.MaCN + " — " + cn.TenCN;
+          brSel.appendChild(opt);
+        });
+        brSel.value = appState.branchFilter;
+      }
+
+      // ==================== TAB 1: DASHBOARD ====================
+      function renderDashboard() {
+        const br = appState.branchFilter;
+        const rooms = appState.tablesMap.PHONG_CHIEU;
+        const allowedRooms = {};
+        rooms.forEach(function (r) {
+          if (br === "ALL" || r.MaCN === br) allowedRooms[r.MaPhong] = r;
+        });
+
+        const scById = {};
+        appState.tablesMap.SUAT_CHIEU.forEach(function (sc) {
+          if (allowedRooms[sc.MaPhong]) scById[sc.MaSuatChieu] = sc;
+        });
+
+        let batchVe = 0, batchDv = 0, batchCount = 0;
+        appState.tablesMap.DOANH_THU.forEach(function (dt) {
+          if (scById[dt.MaSuatChieu]) {
+            batchVe += Number(dt.DoanhThuVe);
+            batchDv += Number(dt.DoanhThuDichVu);
+            batchCount += Number(dt.SoVeBan);
+          }
+        });
+
+        // Add live POS bookings created beyond initial 10 VE rows
+        const extraVe = appState.tablesMap.VE.slice(RAW.tables.find(function (t) { return t.name === "VE"; }).rows.length);
+        extraVe.forEach(function (v) {
+          if (v.TrangThaiVe !== "Đã hủy" && scById[v.MaSuatChieu]) {
+            batchVe += Number(v.GiaVe);
+            batchCount += 1;
+          }
+        });
+        const baseCtLen = RAW.tables.find(function (t) { return t.name === "CHI_TIET_BAN_SP"; }).rows.length;
+        const extraCt = appState.tablesMap.CHI_TIET_BAN_SP.slice(baseCtLen);
+        extraCt.forEach(function (c) {
+          batchDv += Number(c.SoLuong) * Number(c.DonGiaBan);
+        });
+
+        const tbAllowed = {};
+        appState.tablesMap.THIET_BI.forEach(function (tb) {
+          if (allowedRooms[tb.MaPhong]) tbAllowed[tb.MaTB] = tb;
+        });
+
+        let maintCost = 0;
+        appState.tablesMap.BAO_TRI.forEach(function (bt) {
+          if (tbAllowed[bt.MaTB]) maintCost += Number(bt.ChiPhiBaoTri);
+        });
+        const openIncidents = [];
+        appState.tablesMap.SU_CO.forEach(function (sc) {
+          if (tbAllowed[sc.MaTB]) {
+            maintCost += Number(sc.ChiPhiXuLy);
+            if (sc.TrangThaiXuLy !== "Đã khắc phục") openIncidents.push(sc);
+          }
+        });
+
+        const totalRev = batchVe + batchDv;
+        const kpiHtml = [
+          { label: "Tổng Doanh Thu Gộp", val: fmtVnd(totalRev), note: "Vé + Dịch vụ F&B toàn kỳ", cls: "color:var(--primary)" },
+          { label: "Doanh Thu Phòng Vé", val: fmtVnd(batchVe), note: fmtNum(batchCount) + " vé đã phát hành", cls: "color:var(--accent)" },
+          { label: "Doanh Thu Bắp Nước", val: fmtVnd(batchDv), note: "Tỷ trọng " + (totalRev ? Math.round((batchDv / totalRev) * 100) : 0) + "% tổng thu", cls: "color:var(--success)" },
+          { label: "Chi Phí Bảo Trì & Sự Cố", val: fmtVnd(maintCost), note: Object.keys(tbAllowed).length + " thiết bị đang quản lý", cls: "color:var(--danger)" }
+        ].map(function (k) {
+          return '<div class="kpi-card">' +
+            '<div class="kpi-label">' + escHtml(k.label) + '</div>' +
+            '<div class="kpi-value" style="' + k.cls + '">' + escHtml(k.val) + '</div>' +
+            '<div class="kpi-note">' + escHtml(k.note) + '</div>' +
+            '</div>';
+        }).join("");
+        document.getElementById("dashboardKpis").innerHTML = kpiHtml;
+
+        // Movie revenue chart
+        const movieById = {};
+        appState.tablesMap.PHIM.forEach(function (p) { movieById[p.MaPhim] = { name: p.TenPhim, rev: 0, status: p.TrangThaiPhim }; });
+        appState.tablesMap.DOANH_THU.forEach(function (dt) {
+          const sc = scById[dt.MaSuatChieu];
+          if (sc && movieById[sc.MaPhim]) movieById[sc.MaPhim].rev += Number(dt.TongDoanhThu);
+        });
+        extraVe.forEach(function (v) {
+          const sc = scById[v.MaSuatChieu];
+          if (sc && movieById[sc.MaPhim] && v.TrangThaiVe !== "Đã hủy") movieById[sc.MaPhim].rev += Number(v.GiaVe);
+        });
+
+        const mArr = Object.values(movieById).sort(function (a, b) { return b.rev - a.rev; });
+        const maxRev = Math.max.apply(null, mArr.map(function (m) { return m.rev; }).concat([120000000]));
+        document.getElementById("movieRevenueChart").innerHTML = mArr.map(function (m) {
+          const pct = Math.max(2, Math.round((m.rev / maxRev) * 100));
+          const over100 = m.rev > 100000000;
+          return '<div style="margin-bottom:11px;">' +
+            '<div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;">' +
+              '<span><strong>' + escHtml(m.name) + '</strong> ' +
+              (over100 ? '<span class="badge badge-amber">&gt; 100M</span>' : '<span class="badge badge-blue">' + escHtml(m.status) + '</span>') +
+              '</span>' +
+              '<strong class="num">' + fmtVnd(m.rev) + '</strong>' +
+            '</div>' +
+            '<div style="height:10px;background:var(--bg-elev);border-radius:999px;overflow:hidden;border:1px solid var(--border);">' +
+              '<div style="width:' + pct + '%;height:100%;background:' + (over100 ? 'linear-gradient(90deg,#f59e0b,#ef4444)' : 'var(--accent)') + ';border-radius:999px;"></div>' +
+            '</div>' +
+          '</div>';
+        }).join("");
+
+        // Technical alerts & top maintenance
+        document.getElementById("incidentCountBadge").textContent = openIncidents.length + " sự cố cần xử lý";
+        let alertHtml = "";
+        if (openIncidents.length === 0) {
+          alertHtml += '<div class="empty-state">Không có sự cố kỹ thuật tồn đọng tại phạm vi đang chọn.</div>';
+        } else {
+          openIncidents.forEach(function (inc) {
+            const tb = tbAllowed[inc.MaTB] || { TenTB: inc.MaTB, MaPhong: "" };
+            alertHtml += '<div style="padding:11px;border-radius:9px;background:var(--danger-soft);border:1px solid var(--danger);margin-bottom:10px;">' +
+              '<div style="display:flex;justify-content:space-between;font-weight:700;">' +
+                '<span>[' + escHtml(inc.MaSuCo) + '] ' + escHtml(tb.TenTB) + ' (' + escHtml(tb.MaPhong) + ')</span>' +
+                '<span class="badge badge-red">' + escHtml(inc.TrangThaiXuLy) + '</span>' +
+              '</div>' +
+              '<div style="font-size:12.5px;margin-top:4px;">' + escHtml(inc.MoTaSuCo) + ' · Chi phí dự kiến: <strong>' + fmtVnd(inc.ChiPhiXuLy) + '</strong></div>' +
+            '</div>';
+          });
+        }
+        alertHtml += '<div class="kpi-note" style="margin:8px 0 6px 0;font-weight:700;">Thiết bị bảo trì gần nhất:</div>';
+        appState.tablesMap.BAO_TRI.filter(function (b) { return !!tbAllowed[b.MaTB]; }).slice(0, 4).forEach(function (bt) {
+          const tb = tbAllowed[bt.MaTB] || { TenTB: bt.MaTB };
+          alertHtml += '<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);font-size:12.5px;">' +
+            '<span><strong>' + escHtml(tb.TenTB) + '</strong> (' + escHtml(bt.NgayBaoTri) + ')</span>' +
+            '<span class="num">' + fmtVnd(bt.ChiPhiBaoTri) + '</span>' +
+          '</div>';
+        });
+        document.getElementById("techAlertList").innerHTML = alertHtml;
+
+        // Branch financial summary table
+        const branchRows = appState.tablesMap.CHI_NHANH
+          .filter(function (cn) { return br === "ALL" || cn.MaCN === br; })
+          .map(function (cn) {
+            const cnRooms = {};
+            rooms.forEach(function (r) { if (r.MaCN === cn.MaCN) cnRooms[r.MaPhong] = true; });
+            const cnSc = {};
+            appState.tablesMap.SUAT_CHIEU.forEach(function (sc) { if (cnRooms[sc.MaPhong]) cnSc[sc.MaSuatChieu] = true; });
+            let ve = 0, dv = 0, cnt = 0, cp = 0;
+            appState.tablesMap.DOANH_THU.forEach(function (d) {
+              if (cnSc[d.MaSuatChieu]) {
+                cnt += Number(d.SoVeBan);
+                ve += Number(d.DoanhThuVe);
+                dv += Number(d.DoanhThuDichVu);
+              }
+            });
+            extraVe.forEach(function (v) {
+              if (v.TrangThaiVe !== "Đã hủy" && cnSc[v.MaSuatChieu]) {
+                cnt += 1;
+                ve += Number(v.GiaVe);
+              }
+            });
+            const cnTb = {};
+            appState.tablesMap.THIET_BI.forEach(function (t) { if (cnRooms[t.MaPhong]) cnTb[t.MaTB] = true; });
+            appState.tablesMap.BAO_TRI.forEach(function (b) { if (cnTb[b.MaTB]) cp += Number(b.ChiPhiBaoTri); });
+            appState.tablesMap.SU_CO.forEach(function (s) { if (cnTb[s.MaTB]) cp += Number(s.ChiPhiXuLy); });
+            const gross = ve + dv;
+            return {
+              MaCN: cn.MaCN,
+              TenCN: cn.TenCN,
+              SoVe: cnt,
+              DoanhThuVe: ve,
+              DoanhThuFnB: dv,
+              ChiPhiKT: cp,
+              LoiNhuanRong: gross - cp
+            };
+          });
+
+        document.getElementById("branchReportTable").innerHTML =
+          '<table><thead><tr>' +
+            '<th>Mã CN</th><th>Tên Chi Nhánh</th><th class="num">Số Vé Bán</th>' +
+            '<th class="num">Doanh Thu Vé</th><th class="num">Doanh Thu F&amp;B</th>' +
+            '<th class="num">Chi Phí Kỹ Thuật</th><th class="num">Lợi Nhuận Vận Hành</th>' +
+          '</tr></thead><tbody>' +
+          branchRows.map(function (r) {
+            return '<tr>' +
+              '<td><strong>' + escHtml(r.MaCN) + '</strong></td>' +
+              '<td>' + escHtml(r.TenCN) + '</td>' +
+              '<td class="num">' + fmtNum(r.SoVe) + '</td>' +
+              '<td class="num">' + fmtVnd(r.DoanhThuVe) + '</td>' +
+              '<td class="num">' + fmtVnd(r.DoanhThuFnB) + '</td>' +
+              '<td class="num" style="color:var(--danger);">' + fmtVnd(r.ChiPhiKT) + '</td>' +
+              '<td class="num"><strong style="color:var(--success);">' + fmtVnd(r.LoiNhuanRong) + '</strong></td>' +
+            '</tr>';
+          }).join("") +
+          '</tbody></table>';
+      }
+
+      // ==================== TAB 2: POS SIMULATOR ====================
+      function renderPos() {
+        const moviesById = {};
+        appState.tablesMap.PHIM.forEach(function (p) { moviesById[p.MaPhim] = p; });
+        const roomsById = {};
+        appState.tablesMap.PHONG_CHIEU.forEach(function (r) { roomsById[r.MaPhong] = r; });
+        const seatTypesById = {};
+        appState.tablesMap.LOAI_GHE.forEach(function (lg) { seatTypesById[lg.MaLoaiGhe] = lg; });
+
+        const scSel = document.getElementById("posShowtimeSelect");
+        scSel.innerHTML = "";
+        appState.tablesMap.SUAT_CHIEU.forEach(function (sc) {
+          const mv = moviesById[sc.MaPhim] || { TenPhim: sc.MaPhim };
+          const rm = roomsById[sc.MaPhong] || { TenPhong: sc.MaPhong };
+          const crossMidnight = sc.GioKetThuc <= sc.GioBatDau ? " (Qua 00:00)" : "";
+          const opt = document.createElement("option");
+          opt.value = sc.MaSuatChieu;
+          opt.textContent = sc.MaSuatChieu + " · " + mv.TenPhim + " | " + rm.TenPhong + " | " +
+            sc.NgayChieu + " (" + sc.GioBatDau.slice(0, 5) + "→" + sc.GioKetThuc.slice(0, 5) + crossMidnight + ") · " + fmtVnd(sc.GiaVeCoBan);
+          scSel.appendChild(opt);
+        });
+        if (!appState.tablesMap.SUAT_CHIEU.some(function (s) { return s.MaSuatChieu === appState.pos.selectedShowtime; })) {
+          appState.pos.selectedShowtime = appState.tablesMap.SUAT_CHIEU[0].MaSuatChieu;
+        }
+        scSel.value = appState.pos.selectedShowtime;
+
+        const currentSc = appState.tablesMap.SUAT_CHIEU.find(function (s) { return s.MaSuatChieu === appState.pos.selectedShowtime; });
+        const currentRoom = roomsById[currentSc.MaPhong] || { TenPhong: currentSc.MaPhong, LoaiPhong: "" };
+        document.getElementById("posRoomBadge").textContent = currentRoom.TenPhong + " (" + currentRoom.LoaiPhong + ")";
+
+        // Booked seats on this showtime (excluding cancelled tickets)
+        const bookedSeats = {};
+        appState.tablesMap.VE.forEach(function (v) {
+          if (v.MaSuatChieu === currentSc.MaSuatChieu && v.TrangThaiVe !== "Đã hủy") {
+            bookedSeats[v.MaGhe] = true;
+          }
+        });
+
+        // Filter seats strictly belonging to currentSc.MaPhong
+        const roomSeats = appState.tablesMap.GHE.filter(function (g) { return g.MaPhong === currentSc.MaPhong; });
+        const seatGrid = document.getElementById("posSeatGrid");
+        seatGrid.innerHTML = roomSeats.map(function (g) {
+          const lg = seatTypesById[g.MaLoaiGhe] || { TenLoaiGhe: "Thường", PhuThu: 0 };
+          const isBooked = !!bookedSeats[g.MaGhe];
+          const isMaint = g.TrangThaiGhe === "Bảo trì";
+          const isSelected = appState.pos.selectedSeats.indexOf(g.MaGhe) !== -1;
+          let cls = "seat-btn";
+          if (g.MaLoaiGhe === "LG02") cls += " vip";
+          if (g.MaLoaiGhe === "LG03") cls += " sweetbox";
+          if (isBooked) cls += " booked";
+          else if (isMaint) cls += " maint";
+          else if (isSelected) cls += " selected";
+
+          const price = Number(currentSc.GiaVeCoBan) + Number(lg.PhuThu);
+          const statusSub = isBooked ? "Đã bán" : (isMaint ? "Bảo trì" : fmtVnd(price));
+          return '<button type="button" class="' + cls + '" data-seat="' + escHtml(g.MaGhe) + '" ' +
+            ((isBooked || isMaint) ? "disabled" : "") + '>' +
+            '<strong>' + escHtml(g.SoGhe) + '</strong>' +
+            '<span style="font-size:11px;">' + escHtml(lg.TenLoaiGhe.replace("Ghế ", "")) + '</span>' +
+            '<span style="font-size:10.5px;">' + escHtml(statusSub) + '</span>' +
+          '</button>';
+        }).join("");
+
+        // F&B Grid
+        const fnbGrid = document.getElementById("posFnbGrid");
+        fnbGrid.innerHTML = appState.tablesMap.SAN_PHAM_KHO.map(function (sp) {
+          const qty = appState.pos.cartFnb[sp.MaSP] || 0;
+          const stock = Number(sp.SoLuongTon);
+          return '<div class="fnb-item">' +
+            '<div style="min-width:0;">' +
+              '<div style="font-weight:700;font-size:13px;">' + escHtml(sp.TenSP) + '</div>' +
+              '<div class="kpi-note">' + fmtVnd(sp.DonGia) + ' · Tồn: <strong>' + stock + '</strong></div>' +
+            '</div>' +
+            '<div class="stepper">' +
+              '<button type="button" class="step-btn" data-fnb-minus="' + escHtml(sp.MaSP) + '" ' + (qty <= 0 ? "disabled" : "") + '>−</button>' +
+              '<strong style="min-width:20px;text-align:center;">' + qty + '</strong>' +
+              '<button type="button" class="step-btn" data-fnb-plus="' + escHtml(sp.MaSP) + '" ' + (qty >= stock ? "disabled" : "") + '>+</button>' +
+            '</div>' +
+          '</div>';
+        }).join("");
+
+        // Customer & Promo dropdowns
+        const ltvById = {};
+        appState.tablesMap.LOAI_THANH_VIEN.forEach(function (l) { ltvById[l.MaLoaiTV] = l; });
+        const custSel = document.getElementById("posCustomerSelect");
+        custSel.innerHTML = "";
+        appState.tablesMap.KHACH_HANG.forEach(function (kh) {
+          const ltv = ltvById[kh.MaLoaiTV] || { TenLoaiTV: "Standard", ChietKhau: 0 };
+          const opt = document.createElement("option");
+          opt.value = kh.MaKH;
+          opt.textContent = kh.MaKH + " — " + kh.HoTen + " (" + ltv.TenLoaiTV + " · -" + ltv.ChietKhau + "%)";
+          custSel.appendChild(opt);
+        });
+        custSel.value = appState.pos.selectedCustomerId;
+
+        document.getElementById("existingMemberBox").classList.toggle("hidden", appState.pos.customerMode !== "member");
+        document.getElementById("newMemberBox").classList.toggle("hidden", appState.pos.customerMode !== "new");
+        document.querySelectorAll("#customerModePills .pill").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-cmode") === appState.pos.customerMode);
+        });
+
+        const promoSel = document.getElementById("posPromoSelect");
+        promoSel.innerHTML = '<option value="">-- Không áp dụng --</option>';
+        appState.tablesMap.KHUYEN_MAI.forEach(function (km) {
+          const opt = document.createElement("option");
+          opt.value = km.MaKM;
+          const desc = km.LoaiKM === "Phần trăm" ? ("-" + km.GiaTriGiam + "%") : ("-" + fmtVnd(km.GiaTriGiam));
+          opt.textContent = km.MaKM + " (" + desc + ")";
+          promoSel.appendChild(opt);
+        });
+        promoSel.value = appState.pos.selectedPromoId;
+
+        updatePosSummary(currentSc, seatTypesById, ltvById);
+        renderRecentInvoices();
+      }
+
+      function computePosPricing() {
+        const currentSc = appState.tablesMap.SUAT_CHIEU.find(function (s) { return s.MaSuatChieu === appState.pos.selectedShowtime; });
+        const seatTypesById = {};
+        appState.tablesMap.LOAI_GHE.forEach(function (lg) { seatTypesById[lg.MaLoaiGhe] = lg; });
+        const ltvById = {};
+        appState.tablesMap.LOAI_THANH_VIEN.forEach(function (l) { ltvById[l.MaLoaiTV] = l; });
+
+        let ticketRaw = 0;
+        const seatLabels = [];
+        const seatRows = [];
+        appState.pos.selectedSeats.forEach(function (gid) {
+          const g = appState.tablesMap.GHE.find(function (x) { return x.MaGhe === gid; });
+          if (g) {
+            const lg = seatTypesById[g.MaLoaiGhe] || { PhuThu: 0 };
+            const unit = Number(currentSc.GiaVeCoBan) + Number(lg.PhuThu);
+            ticketRaw += unit;
+            seatLabels.push(g.SoGhe);
+            seatRows.push({ ghe: g, rawPrice: unit });
+          }
+        });
+
+        let fnbRaw = 0;
+        Object.keys(appState.pos.cartFnb).forEach(function (spId) {
+          const q = appState.pos.cartFnb[spId] || 0;
+          if (q > 0) {
+            const sp = appState.tablesMap.SAN_PHAM_KHO.find(function (x) { return x.MaSP === spId; });
+            if (sp) fnbRaw += q * Number(sp.DonGia);
+          }
+        });
+
+        let discPct = 0, pointRate = 0;
+        if (appState.pos.customerMode === "member") {
+          const kh = appState.tablesMap.KHACH_HANG.find(function (k) { return k.MaKH === appState.pos.selectedCustomerId; });
+          if (kh && ltvById[kh.MaLoaiTV]) {
+            discPct = Number(ltvById[kh.MaLoaiTV].ChietKhau);
+            pointRate = Number(ltvById[kh.MaLoaiTV].TyLeTichDiem);
+          }
+        } else if (appState.pos.customerMode === "new") {
+          pointRate = 2.0; // LTV01 Standard
+        }
+
+        const memberDisc = Math.round((ticketRaw * discPct) / 100);
+        const subtotalAfterMember = (ticketRaw - memberDisc) + fnbRaw;
+
+        let promoDisc = 0;
+        if (appState.pos.selectedPromoId && subtotalAfterMember > 0) {
+          const km = appState.tablesMap.KHUYEN_MAI.find(function (x) { return x.MaKM === appState.pos.selectedPromoId; });
+          if (km) {
+            if (km.LoaiKM === "Phần trăm") {
+              promoDisc = Math.round((subtotalAfterMember * Number(km.GiaTriGiam)) / 100);
+            } else {
+              promoDisc = Math.min(subtotalAfterMember, Number(km.GiaTriGiam));
+            }
+          }
+        }
+
+        const grandTotal = Math.max(0, subtotalAfterMember - promoDisc);
+        const points = Math.round((grandTotal * pointRate) / 100);
+        return {
+          currentSc: currentSc,
+          seatLabels: seatLabels,
+          seatRows: seatRows,
+          discPct: discPct,
+          ticketRaw: ticketRaw,
+          fnbRaw: fnbRaw,
+          memberDisc: memberDisc,
+          promoDisc: promoDisc,
+          grandTotal: grandTotal,
+          points: points
+        };
+      }
+
+      function updatePosSummary() {
+        const p = computePosPricing();
+        document.getElementById("sumSeatsLabel").textContent = p.seatLabels.length ? p.seatLabels.join(", ") : "Chưa chọn ghế";
+        document.getElementById("sumTicketRaw").textContent = fmtVnd(p.ticketRaw);
+        document.getElementById("sumFnbRaw").textContent = fmtVnd(p.fnbRaw);
+        document.getElementById("sumMemberDisc").textContent = "-" + fmtVnd(p.memberDisc) + (p.discPct ? " (" + p.discPct + "%)" : "");
+        document.getElementById("sumPromoDisc").textContent = "-" + fmtVnd(p.promoDisc);
+        document.getElementById("sumGrandTotal").textContent = fmtVnd(p.grandTotal);
+        document.getElementById("sumLoyaltyNote").textContent = "Điểm tích lũy dự kiến: +" + fmtNum(p.points) + " điểm";
+      }
+
+      function renderRecentInvoices() {
+        const views = computeViews();
+        const list = views.VW_HOA_DON_TONG_TIEN.slice().reverse().slice(0, 5);
+        document.getElementById("recentInvoicesTable").innerHTML =
+          '<table><thead><tr><th>Mã HĐ</th><th>Khách</th><th class="num">Tiền Vé</th><th class="num">F&amp;B</th><th class="num">Tổng Cộng</th></tr></thead><tbody>' +
+          list.map(function (r) {
+            return '<tr>' +
+              '<td><strong>' + escHtml(r.MaHD) + '</strong></td>' +
+              '<td>' + escHtml(r.MaKH || "Vãng lai") + '</td>' +
+              '<td class="num">' + fmtVnd(r.TienVe) + '</td>' +
+              '<td class="num">' + fmtVnd(r.TienDichVu) + '</td>' +
+              '<td class="num"><strong>' + fmtVnd(r.TongTienTruocGiam) + '</strong></td>' +
+            '</tr>';
+          }).join("") + '</tbody></table>';
+      }
+
+      function handleBookingSubmit() {
+        if (appState.pos.isSubmitting) return;
+        const errEl = document.getElementById("posFormError");
+        const custErrEl = document.getElementById("newCustError");
+        errEl.classList.add("hidden");
+        custErrEl.classList.add("hidden");
+
+        const pricing = computePosPricing();
+        if (pricing.seatRows.length === 0 && pricing.fnbRaw === 0) {
+          errEl.textContent = "Vui lòng chọn ít nhất 1 ghế xem phim hoặc 1 sản phẩm F&B trước khi xuất hóa đơn!";
+          errEl.classList.remove("hidden");
+          return;
+        }
+
+        let finalCustomerId = null;
+        if (appState.pos.customerMode === "member") {
+          finalCustomerId = appState.pos.selectedCustomerId;
+        } else if (appState.pos.customerMode === "new") {
+          const rawName = document.getElementById("newCustName").value.trim();
+          const rawPhone = document.getElementById("newCustPhone").value.trim();
+          if (rawName.length < 2) {
+            custErrEl.textContent = "Họ tên khách hàng phải có ít nhất 2 ký tự.";
+            custErrEl.classList.remove("hidden");
+            return;
+          }
+          if (!/^0\d{9}$/.test(rawPhone)) {
+            custErrEl.textContent = "Số điện thoại không hợp lệ (cần đúng 10 chữ số, bắt đầu bằng số 0).";
+            custErrEl.classList.remove("hidden");
+            return;
+          }
+          if (appState.tablesMap.KHACH_HANG.some(function (k) { return k.SDT === rawPhone; })) {
+            custErrEl.textContent = "Số điện thoại này đã tồn tại trong danh sách hội viên (Ràng buộc UNIQUE SDT)!";
+            custErrEl.classList.remove("hidden");
+            return;
+          }
+          finalCustomerId = "KH" + String(appState.tablesMap.KHACH_HANG.length + 1).padStart(2, "0");
+          appState.tablesMap.KHACH_HANG.push({
+            MaKH: finalCustomerId,
+            HoTen: rawName,
+            SDT: rawPhone,
+            Email: null,
+            NgaySinh: null,
+            MaLoaiTV: "LTV01"
+          });
+          appState.pos.customerMode = "member";
+          appState.pos.selectedCustomerId = finalCustomerId;
+          document.getElementById("newCustName").value = "";
+          document.getElementById("newCustPhone").value = "";
+        }
+
+        // Re-verify seat uniqueness & stock availability atomically
+        for (let i = 0; i < pricing.seatRows.length; i++) {
+          const sr = pricing.seatRows[i];
+          const conflict = appState.tablesMap.VE.some(function (v) {
+            return v.MaSuatChieu === pricing.currentSc.MaSuatChieu && v.MaGhe === sr.ghe.MaGhe && v.TrangThaiVe !== "Đã hủy";
+          });
+          if (conflict) {
+            errEl.textContent = "Ghế " + sr.ghe.SoGhe + " vừa được đặt bởi giao dịch khác (UQ_Ve_SuatChieu_Ghe)!";
+            errEl.classList.remove("hidden");
+            return;
+          }
+        }
+        const fnbEntries = Object.keys(appState.pos.cartFnb).filter(function (k) { return appState.pos.cartFnb[k] > 0; });
+        for (let j = 0; j < fnbEntries.length; j++) {
+          const spId = fnbEntries[j];
+          const spObj = appState.tablesMap.SAN_PHAM_KHO.find(function (x) { return x.MaSP === spId; });
+          if (!spObj || Number(spObj.SoLuongTon) < appState.pos.cartFnb[spId]) {
+            errEl.textContent = "Sản phẩm " + spId + " không đủ tồn kho!";
+            errEl.classList.remove("hidden");
+            return;
+          }
+        }
+
+        appState.pos.isSubmitting = true;
+        try {
+          const nowStr = "2026-10-28 19:30:00";
+          const newHdId = "HD" + String(appState.tablesMap.HOA_DON_TONG.length + 1).padStart(2, "0");
+          const newTtId = "TT" + String(appState.tablesMap.THANH_TOAN.length + 1).padStart(2, "0");
+
+          appState.tablesMap.HOA_DON_TONG.push({
+            MaHD: newHdId,
+            NgayLap: nowStr,
+            MaKH: finalCustomerId,
+            MaNS: "NS03",
+            MaKM: appState.pos.selectedPromoId || null
+          });
+
+          appState.tablesMap.THANH_TOAN.push({
+            MaThanhToan: newTtId,
+            PhuongThucThanhToan: appState.pos.paymentMethod,
+            NgayThanhToan: nowStr,
+            SoTien: pricing.grandTotal,
+            TrangThaiTT: "Thành công",
+            MaHD: newHdId
+          });
+
+          const issuedTicketIds = [];
+          pricing.seatRows.forEach(function (sr) {
+            const newVeId = "VE" + String(appState.tablesMap.VE.length + 1).padStart(2, "0");
+            const discountedTicket = Math.round((sr.rawPrice * (100 - pricing.discPct)) / 100);
+            appState.tablesMap.VE.push({
+              MaVe: newVeId,
+              NgayDat: nowStr,
+              GiaVe: discountedTicket,
+              TrangThaiVe: "Đã thanh toán",
+              MaSuatChieu: pricing.currentSc.MaSuatChieu,
+              MaGhe: sr.ghe.MaGhe,
+              MaKH: finalCustomerId,
+              MaThanhToan: newTtId
+            });
+            issuedTicketIds.push(newVeId + " (" + sr.ghe.SoGhe + ")");
+          });
+
+          fnbEntries.forEach(function (spId) {
+            const qty = appState.pos.cartFnb[spId];
+            const spObj = appState.tablesMap.SAN_PHAM_KHO.find(function (x) { return x.MaSP === spId; });
+            spObj.SoLuongTon = Number(spObj.SoLuongTon) - qty;
+            appState.tablesMap.CHI_TIET_BAN_SP.push({
+              MaHD: newHdId,
+              MaSP: spId,
+              SoLuong: qty,
+              DonGiaBan: Number(spObj.DonGia)
+            });
+          });
+
+          appState.pos.selectedSeats = [];
+          appState.pos.cartFnb = {};
+          persistTables();
+
+          document.getElementById("receiptModalBody").innerHTML =
+            '<div class="summary-row"><span>Mã hóa đơn / Thanh toán:</span><strong>' + escHtml(newHdId + " / " + newTtId) + '</strong></div>' +
+            '<div class="summary-row"><span>Khách hàng:</span><strong>' + escHtml(finalCustomerId || "Khách vãng lai (NULL)") + '</strong></div>' +
+            '<div class="summary-row"><span>Suất chiếu:</span><strong>' + escHtml(pricing.currentSc.MaSuatChieu) + '</strong></div>' +
+            '<div class="summary-row"><span>Vé phát hành:</span><strong>' + escHtml(issuedTicketIds.length ? issuedTicketIds.join(", ") : "Không mua vé") + '</strong></div>' +
+            '<div class="summary-row"><span>Phương thức TT:</span><strong>' + escHtml(appState.pos.paymentMethod) + '</strong></div>' +
+            '<div class="summary-row summary-total"><span>Thực thu:</span><span>' + fmtVnd(pricing.grandTotal) + '</span></div>';
+          document.getElementById("receiptModal").classList.remove("hidden");
+
+          renderPos();
+          renderDashboard();
+          showToast("Đã ghi nhận hóa đơn " + newHdId + " vào CSDL phiên!");
+        } finally {
+          appState.pos.isSubmitting = false;
+        }
+      }
+
+      // ==================== TAB 3: 20 QUERIES LAB ====================
+      function getFilteredQueries() {
+        const kw = appState.queryLab.search.trim().toLowerCase();
+        return RAW.queries.filter(function (q) {
+          if (appState.queryLab.sub !== "ALL" && String(q.subsystem) !== appState.queryLab.sub) return false;
+          if (appState.queryLab.tech !== "ALL" && q.techCategory !== appState.queryLab.tech) return false;
+          if (kw) {
+            const hay = (q.code + " " + q.businessGoal + " " + q.sql + " " + q.dsqh).toLowerCase();
+            if (hay.indexOf(kw) === -1) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderQueriesLab() {
+        const filtered = getFilteredQueries();
+        document.getElementById("queryCountBadge").textContent = filtered.length + "/20 câu";
+
+        const listEl = document.getElementById("queryListContainer");
+        if (filtered.length === 0) {
+          listEl.innerHTML =
+            '<div class="empty-state">' +
+              '<div>Không có câu truy vấn nào khớp bộ lọc hiện tại.</div>' +
+              '<button type="button" class="btn" id="resetQueryFiltersBtn" style="margin-top:10px;">Xóa bộ lọc tìm kiếm</button>' +
+            '</div>';
+          const rst = document.getElementById("resetQueryFiltersBtn");
+          if (rst) {
+            rst.addEventListener("click", function () {
+              appState.queryLab.sub = "ALL";
+              appState.queryLab.tech = "ALL";
+              appState.queryLab.search = "";
+              document.getElementById("querySearchInput").value = "";
+              syncQueryFilterPills();
+              renderQueriesLab();
+            });
+          }
+          return;
+        }
+
+        if (!filtered.some(function (q) { return q.id === appState.queryLab.selectedId; })) {
+          appState.queryLab.selectedId = filtered[0].id;
+          appState.queryLab.sortCol = "";
+        }
+
+        listEl.innerHTML = filtered.map(function (q) {
+          const active = q.id === appState.queryLab.selectedId ? " active" : "";
+          return '<button type="button" class="list-item' + active + '" data-qid="' + q.id + '">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;">' +
+              '<strong>Câu ' + q.id + ' (PH' + q.subsystem + ')</strong>' +
+              '<span class="badge badge-blue">' + q.rows.length + ' dòng</span>' +
+            '</div>' +
+            '<div style="font-size:12.5px;color:var(--muted);">' + escHtml(q.businessGoal) + '</div>' +
+          '</button>';
+        }).join("");
+
+        renderQueryDetail();
+      }
+
+      function renderQueryDetail() {
+        const q = RAW.queries.find(function (x) { return x.id === appState.queryLab.selectedId; }) || RAW.queries[0];
+        document.getElementById("qDetailCode").textContent = q.code + " · Phân hệ " + q.subsystem;
+        document.getElementById("qDetailTech").textContent = q.techLabel;
+        document.getElementById("qDetailGoal").textContent = q.businessGoal;
+        document.getElementById("qDetailDsqh").textContent = q.dsqh;
+        document.getElementById("qDetailSql").textContent = q.sql;
+        document.getElementById("qResultRowCount").textContent = q.rows.length + " dòng kết quả";
+
+        const rows = q.rows.slice();
+        const cols = rows.length ? Object.keys(rows[0]) : [];
+        if (appState.queryLab.sortCol && cols.indexOf(appState.queryLab.sortCol) !== -1) {
+          const sc = appState.queryLab.sortCol;
+          const dir = appState.queryLab.sortDir === "asc" ? 1 : -1;
+          rows.sort(function (a, b) {
+            const va = a[sc], vb = b[sc];
+            const na = Number(va), nb = Number(vb);
+            if (va !== null && vb !== null && !Number.isNaN(na) && !Number.isNaN(nb)) return (na - nb) * dir;
+            return String(va || "").localeCompare(String(vb || ""), "vi") * dir;
+          });
+        }
+
+        document.getElementById("qDetailResultTable").innerHTML = renderGenericTable(cols, rows, true);
+      }
+
+      function syncQueryFilterPills() {
+        document.querySelectorAll("#querySubPills .pill").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-qsub") === appState.queryLab.sub);
+        });
+        document.querySelectorAll("#queryTechPills .pill").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-qtech") === appState.queryLab.tech);
+        });
+      }
+
+      // ==================== TAB 4: 28-TABLE SCHEMA EXPLORER ====================
+      function getAllSchemaObjects() {
+        const liveViews = computeViews();
+        const tblObjs = RAW.tables.map(function (t) {
+          return {
+            name: t.name,
+            tier: t.tier,
+            subsystem: t.subsystem,
+            description: t.description,
+            columns: t.columns,
+            fks: t.fks,
+            rows: appState.tablesMap[t.name] || t.rows
+          };
+        });
+        const viewObjs = RAW.views.map(function (v) {
+          return {
+            name: v.name,
+            tier: 4,
+            subsystem: 0,
+            description: v.description,
+            columns: v.columns,
+            fks: [],
+            rows: liveViews[v.name] || v.rows
+          };
+        });
+        return tblObjs.concat(viewObjs);
+      }
+
+      function renderSchemaExplorer() {
+        const allObjs = getAllSchemaObjects();
+        const kw = appState.schema.search.trim().toLowerCase();
+        const filtered = allObjs.filter(function (o) {
+          if (appState.schema.tier !== "ALL" && String(o.tier) !== appState.schema.tier) return false;
+          if (kw && (o.name.toLowerCase().indexOf(kw) === -1 && o.description.toLowerCase().indexOf(kw) === -1)) return false;
+          return true;
+        });
+
+        document.getElementById("schemaCountBadge").textContent = filtered.length + " đối tượng";
+        const listEl = document.getElementById("schemaListContainer");
+
+        if (filtered.length === 0) {
+          listEl.innerHTML =
+            '<div class="empty-state">' +
+              '<div>Không tìm thấy bảng/View khớp từ khóa.</div>' +
+              '<button type="button" class="btn" id="resetSchemaFilterBtn" style="margin-top:10px;">Đặt lại bộ lọc</button>' +
+            '</div>';
+          const b = document.getElementById("resetSchemaFilterBtn");
+          if (b) {
+            b.addEventListener("click", function () {
+              appState.schema.tier = "ALL";
+              appState.schema.search = "";
+              document.getElementById("schemaSearchInput").value = "";
+              document.querySelectorAll("#schemaTierPills .pill").forEach(function (p) {
+                p.classList.toggle("active", p.getAttribute("data-tier") === "ALL");
+              });
+              renderSchemaExplorer();
+            });
+          }
+          return;
+        }
+
+        if (!filtered.some(function (o) { return o.name === appState.schema.selectedName; })) {
+          appState.schema.selectedName = filtered[0].name;
+        }
+
+        listEl.innerHTML = filtered.map(function (o) {
+          const active = o.name === appState.schema.selectedName ? " active" : "";
+          const tierBadge = o.tier === 4 ? "View 3NF" : ("Tầng " + o.tier);
+          return '<button type="button" class="list-item' + active + '" data-sname="' + escHtml(o.name) + '">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+              '<strong>' + escHtml(o.name) + '</strong>' +
+              '<span class="badge ' + (o.tier === 4 ? "badge-purple" : "badge-amber") + '">' + tierBadge + ' · ' + o.rows.length + ' dòng</span>' +
+            '</div>' +
+            '<div style="font-size:12px;color:var(--muted);margin-top:3px;">' + escHtml(o.description) + '</div>' +
+          '</button>';
+        }).join("");
+
+        const sel = allObjs.find(function (o) { return o.name === appState.schema.selectedName; }) || allObjs[0];
+        document.getElementById("sDetailName").textContent = sel.name;
+        document.getElementById("sDetailTier").textContent = sel.tier === 4 ? "Tầng 4 — Dynamic View" : ("Tầng " + sel.tier + " · Phân hệ " + sel.subsystem);
+        document.getElementById("sDetailRowCount").textContent = sel.rows.length + " bản ghi";
+        document.getElementById("sDetailDesc").textContent = sel.description;
+
+        // Foreign keys jump links
+        const fkBox = document.getElementById("sDetailFkLinks");
+        if (sel.fks && sel.fks.length > 0) {
+          fkBox.innerHTML = '<div class="pill-row" style="align-items:center;">' +
+            '<span class="kpi-note" style="font-weight:700;">Khóa ngoại tham chiếu (Click để nhảy tới bảng cha):</span>' +
+            sel.fks.map(function (fk) {
+              return '<button type="button" class="btn" style="padding:4px 10px;font-size:12px;" data-jump-table="' + escHtml(fk.table) + '">' +
+                escHtml(fk.from + " → " + fk.table + "(" + fk.to + ")") +
+              '</button>';
+            }).join("") +
+          '</div>';
+        } else {
+          fkBox.innerHTML = '<span class="badge badge-green">' + (sel.tier === 4 ? "Khung nhìn tính toán động (Derived View)" : "Bảng danh mục gốc độc lập (Không có khóa ngoại)") + '</span>';
+        }
+
+        // Columns table
+        const fkByCol = {};
+        (sel.fks || []).forEach(function (f) { fkByCol[f.from] = f.table + "(" + f.to + ")"; });
+        document.getElementById("sDetailColsTable").innerHTML =
+          '<table><thead><tr><th>Tên Cột</th><th>Kiểu Dữ Liệu</th><th>Ràng Buộc</th><th>Tham Chiếu Khóa Ngoại</th></tr></thead><tbody>' +
+          sel.columns.map(function (c) {
+            const badges = [];
+            if (c.pk > 0) badges.push('<span class="badge badge-amber">PRIMARY KEY</span>');
+            if (c.notnull || c.pk > 0) badges.push('<span class="badge badge-blue">NOT NULL</span>');
+            if (fkByCol[c.name]) badges.push('<span class="badge badge-purple">FOREIGN KEY</span>');
+            return '<tr>' +
+              '<td><strong>' + escHtml(c.name) + '</strong></td>' +
+              '<td><code>' + escHtml(c.type) + '</code></td>' +
+              '<td>' + (badges.join(" ") || '<span class="kpi-note">NULLABLE</span>') + '</td>' +
+              '<td>' + (fkByCol[c.name] ? escHtml(fkByCol[c.name]) : "—") + '</td>' +
+            '</tr>';
+          }).join("") + '</tbody></table>';
+
+        // Filtered data rows
+        const rkw = appState.schema.rowSearch.trim().toLowerCase();
+        const filteredRows = sel.rows.filter(function (r) {
+          if (!rkw) return true;
+          return Object.values(r).some(function (v) {
+            return v !== null && String(v).toLowerCase().indexOf(rkw) !== -1;
+          });
+        });
+        const colNames = sel.columns.map(function (c) { return c.name; });
+        document.getElementById("sDetailRowsTable").innerHTML = renderGenericTable(colNames, filteredRows, false);
+      }
+
+      function renderGenericTable(cols, rows, sortable) {
+        if (!rows || rows.length === 0) {
+          return '<div class="empty-state" style="border:none;">Không có bản ghi nào khớp điều kiện lọc.</div>';
+        }
+        const moneyRe = /(Gia|Tien|DoanhThu|NganSach|ChiPhi|Luong|PhuThu|SoTien)/i;
+        const thead = '<thead><tr>' + cols.map(function (c) {
+          const isNum = moneyRe.test(c) || /^(SoLuong|SoVe|ThoiLuong|DoTuoi|SucChua|Tong|ChietKhau|TyLe)/i.test(c);
+          let arrow = "";
+          if (sortable && appState.queryLab.sortCol === c) {
+            arrow = appState.queryLab.sortDir === "asc" ? " ▲" : " ▼";
+          }
+          return '<th class="' + (sortable ? "sortable " : "") + (isNum ? "num" : "") + '"' +
+            (sortable ? ' data-sortcol="' + escHtml(c) + '"' : '') + '>' + escHtml(c) + arrow + '</th>';
+        }).join("") + '</tr></thead>';
+
+        const tbody = '<tbody>' + rows.map(function (r) {
+          return '<tr>' + cols.map(function (c) {
+            const val = r[c];
+            const isMoney = moneyRe.test(c) && typeof val === "number";
+            const isNumeric = typeof val === "number";
+            if (isMoney) return '<td class="num">' + fmtVnd(val) + '</td>';
+            if (isNumeric) return '<td class="num">' + fmtNum(val) + '</td>';
+            return '<td>' + escHtml(val) + '</td>';
+          }).join("") + '</tr>';
+        }).join("") + '</tbody>';
+        return '<table>' + thead + tbody + '</table>';
+      }
+
+      function copyTextWithFallback(txt) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () {
+            showToast("Đã sao chép câu lệnh T-SQL vào bộ nhớ tạm!");
+          }).catch(function () {
+            fallbackCopy(txt);
+          });
+        } else {
+          fallbackCopy(txt);
+        }
+      }
+
+      function fallbackCopy(txt) {
+        const ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast("Đã sao chép câu lệnh T-SQL!");
+        } catch (e) {
+          showToast("Không thể truy cập clipboard trong trình duyệt này.");
+        }
+        document.body.removeChild(ta);
+      }
+
+      function exportCurrentQueryCsv() {
+        const q = RAW.queries.find(function (x) { return x.id === appState.queryLab.selectedId; }) || RAW.queries[0];
+        if (!q.rows.length) {
+          showToast("Không có dữ liệu để xuất CSV.");
+          return;
+        }
+        const cols = Object.keys(q.rows[0]);
+        const csvLines = [cols.join(",")];
+        q.rows.forEach(function (r) {
+          csvLines.push(cols.map(function (c) {
+            const s = r[c] === null || r[c] === undefined ? "" : String(r[c]).replace(/"/g, '""');
+            return '"' + s + '"';
+          }).join(","));
+        });
+        const blob = new Blob(["\uFEFF" + csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "TruyVan_Cau_" + q.id + "_Nhom11.csv";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("Đã xuất file TruyVan_Cau_" + q.id + "_Nhom11.csv!");
+      }
+
+      function switchTab(tabName) {
+        appState.activeTab = tabName;
+        document.querySelectorAll(".tab-btn").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
+        });
+        document.getElementById("viewDashboard").classList.toggle("hidden", tabName !== "dashboard");
+        document.getElementById("viewPos").classList.toggle("hidden", tabName !== "pos");
+        document.getElementById("viewQueries").classList.toggle("hidden", tabName !== "queries");
+        document.getElementById("viewSchema").classList.toggle("hidden", tabName !== "schema");
+
+        if (tabName === "dashboard") renderDashboard();
+        if (tabName === "pos") renderPos();
+        if (tabName === "queries") renderQueriesLab();
+        if (tabName === "schema") renderSchemaExplorer();
+      }
+
+      function wireEvents() {
+        // Tab navigation
+        document.querySelectorAll(".tab-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            switchTab(btn.getAttribute("data-tab"));
+          });
+        });
+
+        // Topbar controls
+        document.getElementById("branchSelect").addEventListener("change", function (e) {
+          appState.branchFilter = e.target.value;
+          renderDashboard();
+        });
+
+        document.getElementById("themeToggleBtn").addEventListener("click", function () {
+          appState.theme = appState.theme === "dark" ? "light" : "dark";
+          safeSetStorage(THEME_KEY, appState.theme);
+          applyTheme();
+        });
+
+        document.getElementById("openResetModalBtn").addEventListener("click", function () {
+          document.getElementById("resetModal").classList.remove("hidden");
+        });
+        document.getElementById("cancelResetBtn").addEventListener("click", function () {
+          document.getElementById("resetModal").classList.add("hidden");
+        });
+        document.getElementById("confirmResetBtn").addEventListener("click", function () {
+          safeRemoveStorage(STORAGE_KEY);
+          initTablesFromSeed(false);
+          appState.pos.selectedSeats = [];
+          appState.pos.cartFnb = {};
+          document.getElementById("resetModal").classList.add("hidden");
+          switchTab(appState.activeTab);
+          showToast("Đã khôi phục nguyên trạng 28 bảng dữ liệu mẫu gốc!");
+        });
+
+        document.getElementById("closeReceiptBtn").addEventListener("click", function () {
+          document.getElementById("receiptModal").classList.add("hidden");
+        });
+
+        // POS interactions
+        document.getElementById("posShowtimeSelect").addEventListener("change", function (e) {
+          appState.pos.selectedShowtime = e.target.value;
+          appState.pos.selectedSeats = [];
+          renderPos();
+        });
+
+        document.getElementById("posSeatGrid").addEventListener("click", function (e) {
+          const btn = e.target.closest("button[data-seat]");
+          if (!btn || btn.disabled) return;
+          const seatId = btn.getAttribute("data-seat");
+          const idx = appState.pos.selectedSeats.indexOf(seatId);
+          if (idx === -1) appState.pos.selectedSeats.push(seatId);
+          else appState.pos.selectedSeats.splice(idx, 1);
+          renderPos();
+        });
+
+        document.getElementById("posFnbGrid").addEventListener("click", function (e) {
+          const minus = e.target.closest("button[data-fnb-minus]");
+          const plus = e.target.closest("button[data-fnb-plus]");
+          if (minus && !minus.disabled) {
+            const id = minus.getAttribute("data-fnb-minus");
+            appState.pos.cartFnb[id] = Math.max(0, (appState.pos.cartFnb[id] || 0) - 1);
+            renderPos();
+          } else if (plus && !plus.disabled) {
+            const id = plus.getAttribute("data-fnb-plus");
+            const sp = appState.tablesMap.SAN_PHAM_KHO.find(function (x) { return x.MaSP === id; });
+            const maxS = sp ? Number(sp.SoLuongTon) : 0;
+            appState.pos.cartFnb[id] = Math.min(maxS, (appState.pos.cartFnb[id] || 0) + 1);
+            renderPos();
+          }
+        });
+
+        document.getElementById("customerModePills").addEventListener("click", function (e) {
+          const pill = e.target.closest("button[data-cmode]");
+          if (!pill) return;
+          appState.pos.customerMode = pill.getAttribute("data-cmode");
+          renderPos();
+        });
+
+        document.getElementById("posCustomerSelect").addEventListener("change", function (e) {
+          appState.pos.selectedCustomerId = e.target.value;
+          updatePosSummary();
+        });
+        document.getElementById("posPromoSelect").addEventListener("change", function (e) {
+          appState.pos.selectedPromoId = e.target.value;
+          updatePosSummary();
+        });
+        document.getElementById("posPaymentSelect").addEventListener("change", function (e) {
+          appState.pos.paymentMethod = e.target.value;
+        });
+        document.getElementById("clearPosBtn").addEventListener("click", function () {
+          appState.pos.selectedSeats = [];
+          appState.pos.cartFnb = {};
+          document.getElementById("posFormError").classList.add("hidden");
+          renderPos();
+        });
+        document.getElementById("submitBookingBtn").addEventListener("click", handleBookingSubmit);
+
+        // Query Lab interactions
+        document.getElementById("querySearchInput").addEventListener("input", function (e) {
+          appState.queryLab.search = e.target.value;
+          renderQueriesLab();
+        });
+        document.getElementById("querySubPills").addEventListener("click", function (e) {
+          const p = e.target.closest("button[data-qsub]");
+          if (!p) return;
+          appState.queryLab.sub = p.getAttribute("data-qsub");
+          syncQueryFilterPills();
+          renderQueriesLab();
+        });
+        document.getElementById("queryTechPills").addEventListener("click", function (e) {
+          const p = e.target.closest("button[data-qtech]");
+          if (!p) return;
+          appState.queryLab.tech = p.getAttribute("data-qtech");
+          syncQueryFilterPills();
+          renderQueriesLab();
+        });
+        document.getElementById("queryListContainer").addEventListener("click", function (e) {
+          const item = e.target.closest("button[data-qid]");
+          if (!item) return;
+          appState.queryLab.selectedId = Number(item.getAttribute("data-qid"));
+          appState.queryLab.sortCol = "";
+          renderQueriesLab();
+        });
+        document.getElementById("qDetailResultTable").addEventListener("click", function (e) {
+          const th = e.target.closest("th[data-sortcol]");
+          if (!th) return;
+          const col = th.getAttribute("data-sortcol");
+          if (appState.queryLab.sortCol === col) {
+            appState.queryLab.sortDir = appState.queryLab.sortDir === "asc" ? "desc" : "asc";
+          } else {
+            appState.queryLab.sortCol = col;
+            appState.queryLab.sortDir = "asc";
+          }
+          renderQueryDetail();
+        });
+        document.getElementById("copySqlBtn").addEventListener("click", function () {
+          const q = RAW.queries.find(function (x) { return x.id === appState.queryLab.selectedId; }) || RAW.queries[0];
+          copyTextWithFallback(q.sql);
+        });
+        document.getElementById("exportQueryCsvBtn").addEventListener("click", exportCurrentQueryCsv);
+
+        // Schema Explorer interactions
+        document.getElementById("schemaSearchInput").addEventListener("input", function (e) {
+          appState.schema.search = e.target.value;
+          renderSchemaExplorer();
+        });
+        document.getElementById("schemaTierPills").addEventListener("click", function (e) {
+          const p = e.target.closest("button[data-tier]");
+          if (!p) return;
+          appState.schema.tier = p.getAttribute("data-tier");
+          document.querySelectorAll("#schemaTierPills .pill").forEach(function (x) {
+            x.classList.toggle("active", x.getAttribute("data-tier") === appState.schema.tier);
+          });
+          renderSchemaExplorer();
+        });
+        document.getElementById("schemaListContainer").addEventListener("click", function (e) {
+          const btn = e.target.closest("button[data-sname]");
+          if (!btn) return;
+          appState.schema.selectedName = btn.getAttribute("data-sname");
+          appState.schema.rowSearch = "";
+          document.getElementById("tableRowSearchInput").value = "";
+          renderSchemaExplorer();
+        });
+        document.getElementById("sDetailFkLinks").addEventListener("click", function (e) {
+          const btn = e.target.closest("button[data-jump-table]");
+          if (!btn) return;
+          const target = btn.getAttribute("data-jump-table");
+          appState.schema.tier = "ALL";
+          appState.schema.search = "";
+          document.getElementById("schemaSearchInput").value = "";
+          document.querySelectorAll("#schemaTierPills .pill").forEach(function (x) {
+            x.classList.toggle("active", x.getAttribute("data-tier") === "ALL");
+          });
+          appState.schema.selectedName = target;
+          renderSchemaExplorer();
+          showToast("Đã chuyển tới bảng cha " + target);
+        });
+        document.getElementById("tableRowSearchInput").addEventListener("input", function (e) {
+          appState.schema.rowSearch = e.target.value;
+          renderSchemaExplorer();
+        });
+      }
+
+      // Boot application
+      initTablesFromSeed(true);
+      applyTheme();
+      populateStaticSelectors();
+      wireEvents();
+      renderDashboard();
+    })();
+  </script>
+</body>
+</html>
