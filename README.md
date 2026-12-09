@@ -11,18 +11,6 @@
 
 ---
 
-## 👥 Danh Sách Thành Viên Nhóm 11
-
-| STT | Họ và tên | Mã sinh viên | Vai trò & Phân hệ phụ trách |
-| :---: | :--- | :---: | :--- |
-| **1** | **Nguyễn Hoàng Hải** | `2551170884` | **Nhóm trưởng** — Phụ trách Tổng quát & Tích hợp hệ thống |
-| **2** | **Nguyễn Xuân Trường** | `2551170940` | **Phân hệ 1:** Lịch chiếu & Phim và Vé & Đặt chỗ |
-| **3** | **Nguyễn Văn Đức** | `2551170879` | **Phân hệ 2:** Khách hàng và Nhân sự |
-| **4** | **Cung Thành Trung** | `2551170938` | **Phân hệ 3:** Cơ sở vật chất kỹ thuật và Tài chính |
-| **5** | **Ngụy Công Vinh** | `2551170949` | **Phân hệ 4:** Marketing & Truyền thông và Đối tác |
-
----
-
 ## 📂 Cấu Trúc Thư Mục Dự Án
 
 ```text
